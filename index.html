@@ -9,7 +9,6 @@
 <title>50to60 Training &amp; AI Coaching</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
 <style>
-/* 1. 基本カラー＆携帯ファースト設計 */
 :root {
     --bg: #0b1120; --card: #162032; --elev: #1e293b; --line: #334155;
     --acc: #3b82f6; --ok: #10b981; --done-bg: #09221b;
@@ -23,7 +22,6 @@ button, summary { touch-action: manipulation; user-select: none; cursor: pointer
 button:active { transform: scale(0.96); }
 main { padding: 12px 14px; }
 
-/* 2. 上部スリムヘッダー */
 header {
     background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     padding: calc(var(--safe-t) + 8px) 14px 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100;
@@ -45,7 +43,6 @@ header {
 .p-track { background: var(--elev); height: 6px; border-radius: 99px; overflow: hidden; }
 .p-bar { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.2s; }
 
-/* 3. 下部固定5タブナビ（親指操作） */
 .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
     height: calc(64px + var(--safe-b)); padding-bottom: var(--safe-b);
@@ -60,7 +57,6 @@ header {
 .tab-pane { display: none; }
 .tab-pane.active { display: block; }
 
-/* 4. クイック操作・サッカー選手フィジカル・種目カード */
 .quick-bar { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px; margin-bottom: 12px; }
 .q-btn { min-height: 44px; padding: 8px 4px; border-radius: 12px; font-weight: 800; font-size: 0.74rem; border: 1px solid var(--line); color: #e2e8f0; background: var(--elev); }
 .q-box { background: #4c1130; color: #fbcfe8; border-color: #9d174d; }
@@ -123,7 +119,6 @@ details.drawer summary::-webkit-details-marker { display: none; }
 .num-in::-webkit-outer-spin-button, .num-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .btn-done-all { width: 100%; min-height: 48px; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; font-weight: 900; font-size: 0.92rem; margin-top: 4px; }
 
-/* 5. AI写真診断＆動的プログラム調整 */
 .ai-card { background: linear-gradient(145deg, #131c31, #1e1b4b 55%, #0f172a); border: 1px solid #6366f1; border-radius: 16px; padding: 15px; margin-bottom: 14px; }
 .cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
 .btn-cam { min-height: 50px; border-radius: 12px; border: 1px solid #60a5fa; background: #2563eb; color: #fff; font-size: 0.85rem; font-weight: 900; }
@@ -145,7 +140,6 @@ details.drawer summary::-webkit-details-marker { display: none; }
 .audit-card { background: var(--card); border: 1px solid #26354d; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
 .audit-thumb { width: 64px; height: 82px; object-fit: cover; border-radius: 8px; border: 1px solid #475569; flex-shrink: 0; }
 
-/* 6. 嫁とウォーキング・柔軟・グラフ・モーダル */
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
 .stat-box { background: linear-gradient(145deg, #0f292a, #162032); border: 1px solid #0d9488; border-radius: 12px; padding: 10px 6px; text-align: center; }
 .stat-val { font-size: 1.18rem; font-weight: 900; color: #fff; }
@@ -187,14 +181,13 @@ details.drawer summary::-webkit-details-marker { display: none; }
         <button type="button" class="btn-day" data-day="土">土</button>
     </div>
     <div class="status-row">
-        <div id="w-title" class="w-title">準備中...</div>
+        <div id="w-title" class="w-title">起動中...</div>
         <div id="p-text" class="p-text">0 / 0 完了</div>
     </div>
     <div class="p-track"><div id="p-bar" class="p-bar"></div></div>
 </header>
 
 <main>
-    <!-- タブ1: 筋トレ -->
     <div id="cat-workout" class="tab-pane active">
         <div class="quick-bar">
             <button type="button" id="btn-q-box" class="q-btn q-box">🥊 ボクシング</button>
@@ -202,7 +195,6 @@ details.drawer summary::-webkit-details-marker { display: none; }
             <button type="button" id="btn-q-walk" class="q-btn q-walk">🚶‍♂️ 嫁と散歩(km)</button>
         </div>
 
-        <!-- サッカー選手フィジカル -->
         <div class="phy-card">
             <div class="phy-head">
                 <span class="phy-tag">⚽ 目標フィジカル・アイコン</span>
@@ -256,4 +248,20 @@ details.drawer summary::-webkit-details-marker { display: none; }
         </div>
     </div>
 
-    <!-- タブ2: AI写真診断
+    <div id="cat-ai" class="tab-pane">
+        <div class="ai-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <strong style="font-size:1rem;">📸 体・筋肉の写真でAI最適化</strong>
+                <span id="ai-ver-pill" class="ver-pill">適用中: v1.0</span>
+            </div>
+            <p style="font-size:0.76rem;color:#cbd5e1;line-height:1.4;">定期・不定期に体の写真を撮影して送信すると、筋肉バランスと履歴からAIが思考し、<strong>アプリの更新なしで週間プログラムを自動調整</strong>します。</p>
+            <input type="file" id="cam-in" accept="image/*" capture="environment" style="display:none;">
+            <input type="file" id="gal-in" accept="image/*" style="display:none;">
+            <div class="cam-grid">
+                <button type="button" id="btn-cam" class="btn-cam">📷 カメラで撮影</button>
+                <button type="button" id="btn-gal" class="btn-gal">🖼️ 写真を選ぶ</button>
+            </div>
+            <div id="prev-box" class="prev-box">
+                <img id="prev-img" class="prev-img" alt="preview">
+                <div style="flex:1;">
+                    <div id="prev-meta" style="font
