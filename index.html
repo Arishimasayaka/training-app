@@ -1,126 +1,259 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0b1120">
-    <title>50to60 Training &amp; AI Coaching App</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1120">
+<title>50to60 Training &amp; AI Coaching</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<style>
+/* 1. 基本カラー＆携帯ファースト設計 */
+:root {
+    --bg: #0b1120; --card: #162032; --elev: #1e293b; --line: #334155;
+    --acc: #3b82f6; --ok: #10b981; --done-bg: #09221b;
+    --txt: #f8fafc; --sub: #94a3b8;
+    --safe-t: env(safe-area-inset-top, 0px); --safe-b: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; -webkit-tap-highlight-color: transparent; }
+html, body { background: var(--bg); color: var(--txt); min-height: 100dvh; -webkit-text-size-adjust: 100%; }
+body { max-width: 480px; margin: 0 auto; padding-bottom: calc(74px + var(--safe-b)); overflow-x: hidden; }
+button, summary { touch-action: manipulation; user-select: none; cursor: pointer; }
+button:active { transform: scale(0.96); }
+main { padding: 12px 14px; }
 
-    <!-- =====================================================================
-         【携帯ファースト・デザイン設定（CSS）エリア】
-         ・下部固定5タブナビ（筋トレ・AI診断・嫁と散歩・柔軟・ダッシュボード）
-         ・iPhoneでの自動ズームを防ぐ16px入力欄＆押し間違えない大型ボタン設計
-    ====================================================================== -->
-    <style>
-        /* CSSブロック1：カラーテーマ＆基本レイアウト */
-        :root {
-            --bg-color: #0b1120;
-            --surface-color: #162032;
-            --surface-elevated: #1e293b;
-            --line-muted: #334155;
-            --accent-color: #3b82f6;
-            --accent-glow: rgba(59, 130, 246, 0.25);
-            --success-color: #10b981;
-            --completed-bg: #09221b;
-            --text-main: #f8fafc;
-            --text-sub: #94a3b8;
-            --radius-lg: 16px;
-            --radius-md: 12px;
-            --radius-sm: 10px;
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-            --bottom-nav-h: 64px;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        html, body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            min-height: 100dvh;
-            overscroll-behavior-y: none;
-            -webkit-text-size-adjust: 100%;
-        }
-        body {
-            max-width: 480px;
-            margin: 0 auto;
-            padding-bottom: calc(var(--bottom-nav-h) + var(--safe-bottom) + 24px);
-            overflow-x: hidden;
-        }
-        button, summary { touch-action: manipulation; user-select: none; cursor: pointer; }
-        button:active { transform: scale(0.96); }
-        main { padding: 12px 14px; }
+/* 2. 上部スリムヘッダー */
+header {
+    background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: calc(var(--safe-t) + 8px) 14px 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 100;
+}
+.h-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.date-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--elev); border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; min-height: 36px; }
+.date-chip input { background: transparent; color: var(--txt); border: none; font-size: 16px; font-weight: 700; outline: none; }
+.btn-today { background: #0284c7; border: none; color: #fff; padding: 6px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+.today-badge { background: rgba(59,130,246,0.2); border: 1px solid var(--acc); color: #93c5fd; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+.day-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: #090d16; padding: 4px; border-radius: 12px; border: 1px solid var(--elev); }
+.btn-day { min-height: 38px; background: transparent; border: none; color: var(--sub); font-size: 0.85rem; font-weight: 800; border-radius: 8px; position: relative; }
+.btn-day.active { background: var(--acc); color: #fff; }
+.btn-day.disabled { opacity: 0.28; }
+.btn-day.today::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--ok); position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); }
+.btn-day.active.today::after { background: #fff; }
+.status-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 4px; }
+.w-title { font-size: 0.9rem; font-weight: 800; color: #fff; flex: 1; }
+.p-text { font-size: 0.75rem; font-weight: 700; color: #34d399; white-space: nowrap; }
+.p-track { background: var(--elev); height: 6px; border-radius: 99px; overflow: hidden; }
+.p-bar { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.2s; }
 
-        /* CSSブロック2：上部固定スリムヘッダー */
-        header {
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: calc(var(--safe-top) + 8px) 14px 10px 14px;
-            border-bottom: 1px solid rgba(51, 65, 85, 0.8);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .header-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-        .date-chip {
-            display: inline-flex; align-items: center; gap: 6px;
-            background-color: var(--surface-elevated); border: 1px solid var(--line-muted);
-            padding: 4px 10px; border-radius: 999px; min-height: 36px;
-        }
-        .date-chip input[type="date"] {
-            background: transparent; color: var(--text-main); border: none;
-            font-size: 16px; font-weight: 700; outline: none;
-        }
-        .header-badges { display: flex; align-items: center; gap: 6px; }
-        .btn-reset-today {
-            background-color: #0284c7; border: none; color: #fff;
-            padding: 6px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; min-height: 32px;
-        }
-        .today-badge {
-            background-color: rgba(59, 130, 246, 0.2); border: 1px solid #3b82f6; color: #93c5fd;
-            padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap;
-        }
-        .day-tabs {
-            display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
-            background-color: #0b1120; padding: 4px; border-radius: var(--radius-md); border: 1px solid #1e293b;
-        }
-        .btn-day-tab {
-            min-height: 38px; background: transparent; border: none; color: var(--text-sub);
-            font-size: 0.85rem; font-weight: 800; border-radius: 8px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;
-        }
-        .btn-day-tab.active { background-color: var(--accent-color); color: #fff; box-shadow: 0 2px 8px var(--accent-glow); }
-        .btn-day-tab.disabled-tab { opacity: 0.28; }
-        .btn-day-tab.is-today-marker::after {
-            content: ""; width: 5px; height: 5px; border-radius: 50%;
-            background-color: #10b981; position: absolute; bottom: 3px;
-        }
-        .btn-day-tab.active.is-today-marker::after { background-color: #fff; }
-        .workout-status-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 4px 0; }
-        .workout-title { font-size: 0.92rem; font-weight: 800; color: #fff; line-height: 1.3; flex: 1; }
-        .progress-text { font-size: 0.76rem; font-weight: 700; color: #34d399; white-space: nowrap; }
-        .progress-container { background-color: #1e293b; height: 6px; border-radius: 999px; overflow: hidden; }
-        .progress-bar { height: 100%; background: linear-gradient(90deg, #10b981, #34d399); width: 0%; transition: width 0.25s ease; }
+/* 3. 下部固定5タブナビ（親指操作） */
+.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
+    height: calc(64px + var(--safe-b)); padding-bottom: var(--safe-b);
+    background: rgba(15, 23, 42, 0.97); border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(5, 1fr); z-index: 900;
+}
+.nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }
+.nav-btn .ico { font-size: 1.25rem; line-height: 1; }
+.nav-btn .lbl { font-size: 0.65rem; font-weight: 800; }
+.nav-btn.active { color: #60a5fa; }
+.nav-btn.active::before { content: ""; position: absolute; top: 0; width: 30px; height: 3px; border-radius: 0 0 4px 4px; background: var(--acc); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
 
-        /* CSSブロック3：下部固定5タブ・ボトムナビゲーション */
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
-            height: calc(var(--bottom-nav-h) + var(--safe-bottom)); padding-bottom: var(--safe-bottom);
-            background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-            border-top: 1px solid #334155; display: grid; grid-template-columns: repeat(5, 1fr); z-index: 900;
-        }
-        .btn-cat-tab {
-            background: transparent; border: none; color: #64748b;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 3px; padding: 6px 2px; position: relative;
-        }
-        .btn-cat-tab .nav-icon { font-size: 1.28rem; line-height: 1; transition: transform 0.15s ease; }
-        .btn-cat-tab .nav-label { font-size: 0.65
+/* 4. クイック操作・サッカー選手フィジカル・種目カード */
+.quick-bar { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 8px; margin-bottom: 12px; }
+.q-btn { min-height: 44px; padding: 8px 4px; border-radius: 12px; font-weight: 800; font-size: 0.74rem; border: 1px solid var(--line); color: #e2e8f0; background: var(--elev); }
+.q-box { background: #4c1130; color: #fbcfe8; border-color: #9d174d; }
+.q-box.on { background: #db2777; color: #fff; }
+.q-none.on { background: #991b1b; color: #fecaca; border-color: #ef4444; }
+.q-walk { background: #064e3b; color: #a7f3d0; border-color: #059669; }
+.q-walk.on { background: #0d9488; color: #fff; }
+
+.phy-card { background: linear-gradient(145deg, #111827, #1e1b4b 60%, #0f172a); border: 1px solid rgba(250,204,21,0.45); border-radius: 16px; padding: 13px; margin-bottom: 14px; }
+.phy-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.phy-tag { font-size: 0.7rem; font-weight: 900; color: #fef08a; background: rgba(234,179,8,0.2); border: 1px solid rgba(250,204,21,0.5); padding: 3px 8px; border-radius: 99px; }
+.btn-phy { background: #eab308; border: none; color: #0b1120; font-size: 0.74rem; font-weight: 900; padding: 6px 12px; border-radius: 99px; }
+.phy-body { display: flex; gap: 12px; align-items: center; }
+.phy-img-box { width: 104px; height: 132px; border-radius: 12px; overflow: hidden; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); background: #090d16; display: flex; align-items: center; justify-content: center; }
+.phy-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.phy-name { font-size: 1rem; font-weight: 900; color: #fff; }
+.phy-role { font-size: 0.71rem; font-weight: 700; color: #93c5fd; margin: 2px 0 6px; }
+.phy-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.phy-pill { font-size: 0.68rem; font-weight: 800; background: #0b1120; border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; }
+.phy-focus { font-size: 0.73rem; color: #fde047; font-weight: 800; margin-bottom: 3px; }
+.phy-desc { font-size: 0.72rem; color: #cbd5e1; line-height: 1.35; }
+.phy-links { display: flex; gap: 8px; margin-top: 8px; }
+.phy-links a { font-size: 0.7rem; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.12); border: 1px solid rgba(56,189,248,0.35); padding: 4px 8px; border-radius: 8px; text-decoration: none; }
+
+details.drawer { background: var(--card); border: 1px dashed var(--acc); border-radius: 12px; margin-bottom: 14px; }
+details.drawer summary { list-style: none; padding: 12px 14px; font-size: 0.85rem; font-weight: 800; color: #60a5fa; display: flex; justify-content: space-between; align-items: center; }
+details.drawer summary::-webkit-details-marker { display: none; }
+.drawer-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.drawer-row { display: flex; gap: 8px; align-items: center; }
+.drawer-body select, .drawer-body input { background: #0b1120; color: #fff; border: 1px solid var(--line); padding: 9px 8px; border-radius: 10px; font-size: 16px; font-weight: 700; min-height: 44px; min-width: 0; }
+
+.sec-title { font-size: 0.9rem; font-weight: 800; margin: 14px 0 8px 2px; color: var(--sub); display: flex; justify-content: space-between; align-items: center; }
+.ver-pill { font-size: 0.72rem; font-weight: 800; color: #34d399; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.4); padding: 3px 9px; border-radius: 99px; }
+
+.ex-card { background: var(--card); border-radius: 16px; padding: 14px; margin-bottom: 14px; border: 1px solid #26354d; }
+.ex-card.done { background: var(--done-bg); border-color: var(--ok); opacity: 0.92; }
+.ex-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.m-badge { font-size: 0.7rem; font-weight: 900; padding: 2px 7px; border-radius: 6px; color: #fff; background: var(--acc); }
+.m-胸 { background: #ef4444; } .m-背 { background: #3b82f6; } .m-肩 { background: #eab308; color: #000; } .m-腕 { background: #a855f7; } .m-脚 { background: #10b981; }
+.last-badge { font-size: 0.7rem; font-weight: 800; color: #93c5fd; background: rgba(30,58,138,0.55); border: 1px solid #2563eb; padding: 2px 7px; border-radius: 6px; }
+.ex-link { font-size: 1.05rem; font-weight: 800; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; }
+.yt-tag { font-size: 0.66rem; background: #dc2626; color: #fff; padding: 2px 6px; border-radius: 5px; }
+.btn-sub { background: var(--elev); border: 1px solid #475569; color: #fbbf24; min-height: 36px; padding: 6px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 800; flex-shrink: 0; }
+.guide-50 { background: rgba(234,179,8,0.15); border: 1px solid rgba(250,204,21,0.45); border-radius: 10px; padding: 7px 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; }
+.guide-50 b { font-size: 0.73rem; color: #fde047; }
+.guide-50 span { font-size: 0.8rem; font-weight: 900; color: #fef08a; }
+.ex-desc { font-size: 0.75rem; color: #cbd5e1; background: #0b1120; padding: 8px 10px; border-radius: 10px; margin-bottom: 10px; border: 1px solid #1e293b; }
+
+.set-box { background: #0b1120; border: 1px solid #26354d; border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+.set-box.locked { background: #071f18; border-color: var(--ok); }
+.set-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.btn-lock { background: var(--ok); color: #fff; border: none; min-height: 34px; padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 800; }
+.set-box.locked .btn-lock { background: #334155; color: #cbd5e1; }
+.ctrl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ctrl-lbl { font-size: 0.7rem; font-weight: 700; color: var(--sub); margin-bottom: 3px; display: block; }
+.num-ctrl { display: flex; align-items: center; background: var(--elev); border-radius: 10px; border: 1px solid #475569; overflow: hidden; height: 46px; }
+.btn-step { background: #334155; color: #fff; border: none; width: 42px; height: 100%; font-size: 1.25rem; font-weight: 900; touch-action: none; }
+.btn-step:active { background: var(--acc); transform: none; }
+.num-in { flex: 1; width: 100%; min-width: 0; height: 100%; background: transparent; border: none; color: #fff; text-align: center; font-weight: 900; font-size: 16px; -moz-appearance: textfield; }
+.num-in::-webkit-outer-spin-button, .num-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.btn-done-all { width: 100%; min-height: 48px; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; font-weight: 900; font-size: 0.92rem; margin-top: 4px; }
+
+/* 5. AI写真診断＆動的プログラム調整 */
+.ai-card { background: linear-gradient(145deg, #131c31, #1e1b4b 55%, #0f172a); border: 1px solid #6366f1; border-radius: 16px; padding: 15px; margin-bottom: 14px; }
+.cam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+.btn-cam { min-height: 50px; border-radius: 12px; border: 1px solid #60a5fa; background: #2563eb; color: #fff; font-size: 0.85rem; font-weight: 900; }
+.btn-gal { min-height: 50px; border-radius: 12px; border: 1px solid #475569; background: var(--elev); color: #e2e8f0; font-size: 0.84rem; font-weight: 800; }
+.prev-box { display: none; background: #0b1120; border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 12px; gap: 12px; align-items: center; }
+.prev-box.show { display: flex; }
+.prev-img { width: 88px; height: 112px; object-fit: cover; border-radius: 8px; border: 1px solid #6366f1; flex-shrink: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip { background: #0b1120; border: 1px solid var(--line); color: #cbd5e1; padding: 6px 11px; border-radius: 99px; font-size: 0.74rem; font-weight: 800; min-height: 34px; }
+.chip.active { background: #4f46e5; border-color: #818cf8; color: #fff; }
+.ai-inputs { display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; margin-top: 10px; }
+.ai-inputs input { background: #0b1120; color: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 9px; font-size: 16px; font-weight: 700; width: 100%; }
+.btn-run-ai { width: 100%; min-height: 50px; margin-top: 12px; border: none; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; font-size: 0.94rem; font-weight: 900; }
+.think-box { display: none; background: #090d16; border: 1px solid #38bdf8; border-radius: 12px; padding: 12px; margin-bottom: 14px; font-size: 0.78rem; color: #bae6fd; }
+.think-box.show { display: block; }
+.prop-card { display: none; background: linear-gradient(145deg, #062c24, #162032); border: 2px solid var(--ok); border-radius: 16px; padding: 15px; margin-bottom: 16px; }
+.prop-card.show { display: block; }
+.diff-item { background: rgba(11,17,32,0.85); border-left: 3px solid #34d399; padding: 7px 10px; border-radius: 6px; font-size: 0.78rem; margin-bottom: 6px; list-style: none; }
+.audit-card { background: var(--card); border: 1px solid #26354d; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.audit-thumb { width: 64px; height: 82px; object-fit: cover; border-radius: 8px; border: 1px solid #475569; flex-shrink: 0; }
+
+/* 6. 嫁とウォーキング・柔軟・グラフ・モーダル */
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.stat-box { background: linear-gradient(145deg, #0f292a, #162032); border: 1px solid #0d9488; border-radius: 12px; padding: 10px 6px; text-align: center; }
+.stat-val { font-size: 1.18rem; font-weight: 900; color: #fff; }
+.walk-card { background: linear-gradient(135deg, #064e3b, #162032); border: 1px solid var(--ok); border-radius: 16px; padding: 15px; margin-bottom: 14px; }
+.walk-card input { background: #0b1120; color: #fff; border: 1px solid #059669; border-radius: 10px; min-height: 44px; padding: 8px 10px; font-size: 16px; font-weight: 800; width: 100%; }
+.preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.btn-pre { background: rgba(11,17,32,0.8); border: 1px solid #0d9488; color: #99f6e4; min-height: 36px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-cell { min-height: 48px; background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 0.75rem; font-weight: 800; }
+.cal-cell.walked { background: #064e3b; border-color: var(--ok); }
+.cal-cell.sel { outline: 2px solid #fbbf24; }
+.cal-km { font-size: 0.63rem; color: #34d399; background: rgba(0,0,0,0.4); padding: 1px 4px; border-radius: 4px; }
+
+.timer-card { background: var(--card); border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; border: 1px solid var(--line); text-align: center; }
+.timer-num { font-size: 3rem; font-weight: 900; color: #38bdf8; margin: 10px 0; font-variant-numeric: tabular-nums; }
+.log-box { background: var(--card); border: 1px solid #26354d; border-radius: 16px; padding: 6px 12px; max-height: 340px; overflow-y: auto; font-size: 0.84rem; }
+.log-row { padding: 10px 0; border-bottom: 1px solid var(--elev); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.toast { position: fixed; bottom: calc(74px + var(--safe-b)); left: 50%; transform: translateX(-50%) translateY(90px); background: #059669; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.22s; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="h-top">
+        <div class="date-chip"><span>📅</span><input type="date" id="date-picker"></div>
+        <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" id="btn-today" class="btn-today" style="display:none;">今日へ戻る</button>
+            <div id="today-badge" class="today-badge">-</div>
+        </div>
+    </div>
+    <div class="day-tabs" id="day-tabs">
+        <button type="button" class="btn-day" data-day="日">日</button>
+        <button type="button" class="btn-day" data-day="月">月</button>
+        <button type="button" class="btn-day" data-day="火">火</button>
+        <button type="button" class="btn-day" data-day="水">水</button>
+        <button type="button" class="btn-day" data-day="木">木</button>
+        <button type="button" class="btn-day" data-day="金">金</button>
+        <button type="button" class="btn-day" data-day="土">土</button>
+    </div>
+    <div class="status-row">
+        <div id="w-title" class="w-title">準備中...</div>
+        <div id="p-text" class="p-text">0 / 0 完了</div>
+    </div>
+    <div class="p-track"><div id="p-bar" class="p-bar"></div></div>
+</header>
+
+<main>
+    <!-- タブ1: 筋トレ -->
+    <div id="cat-workout" class="tab-pane active">
+        <div class="quick-bar">
+            <button type="button" id="btn-q-box" class="q-btn q-box">🥊 ボクシング</button>
+            <button type="button" id="btn-q-none" class="q-btn q-none">🚫 筋トレなし</button>
+            <button type="button" id="btn-q-walk" class="q-btn q-walk">🚶‍♂️ 嫁と散歩(km)</button>
+        </div>
+
+        <!-- サッカー選手フィジカル -->
+        <div class="phy-card">
+            <div class="phy-head">
+                <span class="phy-tag">⚽ 目標フィジカル・アイコン</span>
+                <button type="button" id="btn-phy-next" class="btn-phy">🎲 別の選手</button>
+            </div>
+            <div class="phy-body">
+                <div class="phy-img-box" id="phy-media"></div>
+                <div style="flex:1;min-width:0;">
+                    <div id="phy-name" class="phy-name">-</div>
+                    <div id="phy-role" class="phy-role">-</div>
+                    <div id="phy-pills" class="phy-pills"></div>
+                    <div id="phy-focus" class="phy-focus">-</div>
+                    <div id="phy-desc" class="phy-desc">-</div>
+                    <div class="phy-links">
+                        <a id="phy-img-url" href="#" target="_blank" rel="noopener">📸 肉体写真</a>
+                        <a id="phy-vid-url" href="#" target="_blank" rel="noopener">🎬 トレ動画</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="special-box"></div>
+
+        <details class="drawer">
+            <summary>➕ 空いているマシン・種目を追加</summary>
+            <div class="drawer-body">
+                <div class="drawer-row">
+                    <select id="part-sel" style="flex:1;">
+                        <option value="胸">胸</option><option value="背中">背中</option><option value="肩">肩</option><option value="腕">腕</option><option value="脚・腹筋">脚・腹筋</option>
+                    </select>
+                    <select id="ex-sel" style="flex:1.8;"></select>
+                </div>
+                <div id="add-50s" style="font-size:0.75rem;color:#fde047;font-weight:800;">👔 50代目安: -</div>
+                <div class="drawer-row">
+                    <input type="number" id="add-w" inputmode="decimal" step="0.5" style="flex:1;text-align:center;"><span style="font-size:0.75rem;color:var(--sub);">kg</span>
+                    <input type="number" id="add-r" inputmode="numeric" style="flex:1;text-align:center;"><span style="font-size:0.75rem;color:var(--sub);">回/秒</span>
+                    <button type="button" id="btn-add-ex" style="background:var(--acc);color:#fff;border:none;min-height:44px;padding:0 14px;border-radius:10px;font-weight:800;">＋追加</button>
+                </div>
+            </div>
+        </details>
+
+        <div id="workout-wrap">
+            <div id="uncomp-sec">
+                <div class="sec-title"><span>🔥 本日のメニュー（前回値から開始）</span><span id="prog-ver-badge" class="ver-pill">⚡ v1.0</span></div>
+                <div id="uncomp-list"></div>
+            </div>
+            <div id="comp-sec" style="margin-top:16px;">
+                <div class="sec-title"><span>✅ 完了済み（次回へ記憶済）</span></div>
+                <div id="comp-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- タブ2: AI写真診断
