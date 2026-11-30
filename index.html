@@ -469,8 +469,134 @@ details.drawer summary::-webkit-details-marker { display: none; }
     "腕立て伏せ（プッシュアップ）": { g: "胸", g50: "自重0kg × 12〜20回(3SET)", w: 0, r: 15, d: "肩幅より少し広めに手をつき胸を深く下ろす" },
     "ディップス": { g: "胸", g50: "自重0kg × 8〜12回(3SET)", w: 0, r: 10, d: "上体を少し前傾させて体を上下させ胸下部と腕を刺激" },
     "ラットプルダウン": { g: "背中", g50: "35〜50kg × 8〜12回(3SET)", w: 40, r: 10, d: "胸を張り鎖骨付近へ引き下ろし逆三角形をつくる" },
-    "シーテッドローイング": { g: "背中", g50: "30〜
-        writeStore("kt_fountain_dates_v5", Array.from(new Set(list)).sort(function(a, b) { return b.localeCompare(a); }));
+    "シーテッドローイング": { g: "背中", g50: "30〜45kg × 10〜12回(3SET)", w: 35, r: 10, d: "肩甲骨を寄せながらおへそへ引き背中の厚みをつくる" },
+    "ワンハンドローイング": { g: "背中", g50: "片手12〜20kg × 10〜12回(3SET)", w: 14, r: 10, d: "片手・片膝をつきダンベルを腰に向かって引き上げる" },
+    "懸垂（チンニング）": { g: "背中", g50: "自重0kg × 5〜10回(3SET)", w: 0, r: 8, d: "肩幅より広く握り胸をバーへ近づけるように引き上げる" },
+    "バーベルデッドリフト": { g: "背中", g50: "50〜80kg × 6〜10回(3SET)", w: 55, r: 8, d: "背筋を保ち股関節からバーベルを引き上げる" },
+    "ショルダープレスマシン": { g: "肩", g50: "20〜35kg × 8〜12回(3SET)", w: 25, r: 10, d: "真上へ押し上げ180cmに映える広い肩幅をつくる" },
+    "サイドレイズ": { g: "肩", g50: "片手5〜8kg × 12〜15回(3SET)", w: 6, r: 12, d: "ダンベルを真横に肩の高さまで上げ逆三角形を強調" },
+    "リアレイズマシン": { g: "肩", g50: "15〜25kg × 12〜15回(3SET)", w: 20, r: 12, d: "腕を後ろへ開いて肩の後部（丸み）をつくる" },
+    "ケーブル・プレスダウン": { g: "腕", g50: "15〜25kg × 10〜15回(3SET)", w: 18, r: 12, d: "肘を固定してバーを真下へ押し切り太い二の腕をつくる" },
+    "ダンベルカール": { g: "腕", g50: "片手8〜12kg × 10〜15回(3SET)", w: 9, r: 12, d: "肘を固定して巻き上げ力こぶを高める" },
+    "バーベルカール": { g: "腕", g50: "15〜25kg × 8〜12回(3SET)", w: 20, r: 10, d: "両手でバーを巻き上げ上腕二頭筋全体を強化" },
+    "アームカールマシン": { g: "腕", g50: "15〜28kg × 10〜15回(3SET)", w: 20, r: 12, d: "パッドに腕を固定し安全に力こぶを追い込む" },
+    "レッグプレスマシン": { g: "脚・腹筋", g50: "70〜110kg × 10〜12回(3SET)", w: 80, r: 10, d: "腰を密着させ足裏全体で押し出し全身の筋肥大を促進" },
+    "レッグエクステンション": { g: "脚・腹筋", g50: "25〜45kg × 12〜15回(3SET)", w: 30, r: 12, d: "膝を伸ばし切って太もも前側を強く収縮させる" },
+    "レッグカールマシン": { g: "脚・腹筋", g50: "20〜35kg × 12〜15回(3SET)", w: 25, r: 12, d: "膝を曲げて太もも裏を鍛え下半身の安定性を高める" },
+    "プランク": { g: "脚・腹筋", g50: "自重0kg × 30〜60秒(3SET)", w: 0, r: 40, d: "頭から踵まで一直線をキープし深層腹筋を強化" },
+    "サイドプランク": { g: "脚・腹筋", g50: "自重0kg × 左右30〜45秒(3SET)", w: 0, r: 30, d: "横向きで腰を浮かせて脇腹（腹斜筋）を引き締める" },
+    "デッドバグ": { g: "脚・腹筋", g50: "自重0kg × 12〜15回(3SET)", w: 0, r: 12, d: "仰向けで腰を床に押し付け対角の手足を伸ばす" },
+    "ファーマーズウォーク": { g: "脚・腹筋", g50: "片手14〜20kg × 30〜45秒(3SET)", w: 16, r: 35, d: "両手にダンベルを持ち胸を張って歩き体幹・握力を強化" }
+  };
+
+  function getBaseProgram() {
+    return {
+      version: "v1.0",
+      schedule: {
+        "日": { title: "Day 1：胸・三頭筋（日曜集中）", special: null },
+        "月": { title: "弱点補強・腕・体幹（混雑回避）", special: null },
+        "火": { title: "Day 2：背中・二頭筋", special: null },
+        "水": { title: "ボクシングレッスン（有酸素）", special: "今日はボクシングレッスン（筋トレ休み）" },
+        "木": { title: "Day 3：肩・体幹", special: null },
+        "金": { title: "完全休養（48時間超回復）", special: "今日は完全休養日（身体の回復を優先）" },
+        "土": { title: "Day 4：脚・体幹（筋肥大促進）", special: null }
+      },
+      menus: {
+        "日": [{ name: "チェストプレスマシン", sets: 3 }, { name: "インクラインダンベルプレス", sets: 3 }, { name: "ケーブルフライ", sets: 3 }, { name: "ケーブル・プレスダウン", sets: 3 }],
+        "月": [{ name: "ディップス", sets: 3 }, { name: "ダンベルカール", sets: 3 }, { name: "ファーマーズウォーク", sets: 3 }, { name: "プランク", sets: 3 }],
+        "火": [{ name: "ラットプルダウン", sets: 3 }, { name: "シーテッドローイング", sets: 3 }, { name: "ワンハンドローイング", sets: 3 }, { name: "ダンベルカール", sets: 3 }],
+        "木": [{ name: "ショルダープレスマシン", sets: 3 }, { name: "サイドレイズ", sets: 3 }, { name: "リアレイズマシン", sets: 3 }, { name: "プランク", sets: 3 }],
+        "土": [{ name: "レッグプレスマシン", sets: 3 }, { name: "レッグエクステンション", sets: 3 }, { name: "レッグカールマシン", sets: 3 }, { name: "デッドバグ", sets: 3 }]
+      }
+    };
+  }
+
+  var now = new Date();
+  var todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+  var todayDow = DAYS[now.getDay()] || "月";
+  var selDate = todayStr;
+  var selDow = todayDow;
+  var calY = now.getFullYear();
+  var calM = now.getMonth() + 1;
+  var phyIdx = -1;
+  var dayState = { exercises: [], boxing: false, rest: false };
+  var holdT = null;
+  var holdI = null;
+  var photoFull = "";
+  var photoThumb = "";
+  var selPose = "正面";
+  var pendingProp = null;
+  var wChart = null;
+  var gChart = null;
+
+  function esc(s) {
+    return String(s || "").split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
+  }
+  function isSec(name) {
+    return name.indexOf("プランク") !== -1 || name.indexOf("ファーマーズ") !== -1;
+  }
+  function dowFromStr(ds) {
+    var p = String(ds || todayStr).split("-");
+    var d = new Date(parseInt(p[0], 10) || 2026, (parseInt(p[1], 10) || 11) - 1, parseInt(p[2], 10) || 30);
+    return DAYS[d.getDay()] || "月";
+  }
+
+  function getProg() {
+    var p = readStore("kt_prog_v4", null);
+    if (p && p.schedule && p.menus) return p;
+    return getBaseProgram();
+  }
+  function getLastMap() {
+    var m = readStore("kt_last_v4", {});
+    return (m && typeof m === "object") ? m : {};
+  }
+
+  function getWalks() {
+    var list = readStore("kt_walks_v5", null);
+    if (!Array.isArray(list)) {
+      var legacy = readStore("kt_walks_v4", []);
+      list = Array.isArray(legacy) ? legacy : [];
+    }
+    return list.filter(function(w) { return w && w.date && Number(w.km) > 0; })
+      .slice()
+      .sort(function(a, b) { return String(b.date).localeCompare(String(a.date)); });
+  }
+  function saveWalks(list) {
+    writeStore("kt_walks_v5", list);
+  }
+
+  function getHeartDates() {
+    var list = readStore("kt_heart_dates_v5", null);
+    if (!Array.isArray(list)) {
+      var oldMap = readStore("kt_hearts_v4", {});
+      list = [];
+      if (oldMap && typeof oldMap === "object") {
+        Object.keys(oldMap).forEach(function(k) {
+          if (oldMap[k] === "full") list.push(k);
+        });
+      }
+    }
+    return Array.from(new Set(list)).sort(function(a, b) { return b.localeCompare(a); });
+  }
+  function saveHeartDates(list) {
+    writeStore("kt_heart_dates_v5", Array.from(new Set(list)).sort(function(a, b) { return b.localeCompare(a); }));
+  }
+
+  function getFountainDates() {
+    var list = readStore("kt_fountain_dates_v5", null);
+    if (!Array.isArray(list)) {
+      var oldMap = readStore("kt_hearts_v4", {});
+      list = [];
+      if (oldMap && typeof oldMap === "object") {
+        Object.keys(oldMap).forEach(function(k) {
+          if (oldMap[k] === "half") list.push(k);
+        });
+      }
+    }
+    return Array.from(new Set(list)).sort(function(a, b) { return b.localeCompare(a); });
+  }
+  function saveFountainDates(list) {
+      writeStore("kt_fountain_dates_v5", Array.from(new Set(list)).sort(function(a, b) { return b.localeCompare(a); }));
   }
 
   function saveLastFromEx(ex) {
@@ -910,127 +1036,6 @@ details.drawer summary::-webkit-details-marker { display: none; }
           reasons.push("脇腹（腹斜筋）と下腹部の引き締めのため、体幹種目を週2回へ強化しました。");
         }
         if (fText.indexOf("脚") !== -1) {
-          setEx("土", "レッグプレスマシン", 4);
-          reasons.push("下半身の安定感と全身の成長ホルモン分泌を高めるため、レッグプレスを4セットへ増強しました。");
-        }
-        if (!diffs.length) {
-          setEx("日", "チェストプレスマシン", 4);
-          setEx("火", "ラットプルダウン", 4);
-          reasons.push("全身の筋肥大を一段階引き上げるため、胸・背中の主力種目を4セットに強化しました。");
-        }
-      }
-      why = reasons.join(" ");
-    }
-
-    addStep("✅ 3. 最適化完了！合計 " + diffs.length + " 箇所の調整案を生成しました。");
-    var ts = now.getFullYear() + "/" + String(now.getMonth() + 1).padStart(2, "0") + "/" + String(now.getDate()).padStart(2, "0") + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-    newProg.version = nextVer;
-
-    pendingProp = {
-      version: nextVer,
-      timestamp: ts,
-      bw: bw,
-      pose: photoThumb ? selPose : "データ診断",
-      thumb: photoThumb,
-      engine: engine,
-      why: why,
-      diffs: diffs,
-      snapshot: newProg
-    };
-    document.getElementById("prop-ver").textContent = nextVer + " (" + engine + ")";
-    document.getElementById("prop-why").textContent = "💡 なぜ調整するか: " + why;
-    document.getElementById("prop-diffs").innerHTML = diffs.map(function(d) { return '<li class="diff-item">🔧 ' + esc(d) + '</li>'; }).join("");
-    document.getElementById("prop-card").classList.add("show");
-    btn.disabled = false;
-    btn.textContent = "🚀 送信してAI思考＆プログラム最適化";
-  }
-
-  function applyProposal(prop) {
-    writeStore("kt_prog_v4", prop.snapshot);
-    var completed = dayState.exercises.filter(function(e) { return e.completed; });
-    var compNames = completed.map(function(e) { return e.name; });
-    var newItems = (prop.snapshot.menus[selDow] || [])
-      .filter(function(x) { return compNames.indexOf(x.name) === -1; })
-      .map(function(x) { return makeEx(x.name, x.sets); });
-    dayState.exercises = completed.concat(newItems);
-    saveDay();
-
-    var audits = readStore("kt_audits_v4", []);
-    audits.unshift(prop);
-    writeStore("kt_audits_v4", audits.slice(0, 25));
-
-    document.getElementById("prop-card").classList.remove("show");
-    renderAiTab();
-    renderAll();
-    showToast("⚡ " + prop.version + " を即時反映しました！");
-  }
-
-  function renderAiTab() {
-    var prog = getProg();
-    document.getElementById("prog-overview").innerHTML = DAYS.map(function(d) {
-      var items = prog.menus[d] || [];
-      return '<div style="border-bottom:1px solid #1e293b;padding:4px 0;"><strong style="color:#60a5fa;">[' + d + '曜] ' + esc(prog.schedule[d].title) + '</strong><br>' +
-        (items.length ? items.map(function(x) { return esc(x.name) + "(" + x.sets + "SET)"; }).join(" / ") : "休養・有酸素") + '</div>';
-    }).join("");
-
-    var audits = readStore("kt_audits_v4", []);
-    document.getElementById("audit-list").innerHTML = audits.map(function(a, i) {
-      return '<div class="audit-card">' +
-        '<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="ver-pill">' + esc(a.version) + ' (' + a.bw + 'kg)</span><span style="font-size:0.74rem;color:var(--sub);">🕒 ' + esc(a.timestamp) + '</span></div>' +
-        '<div style="display:flex;gap:10px;margin-bottom:8px;">' +
-          (a.thumb ? '<img src="' + a.thumb + '" class="audit-thumb" alt="photo">' : '') +
-          '<div style="font-size:0.77rem;background:#0b1120;padding:8px;border-radius:8px;flex:1;line-height:1.4;"><strong style="color:#fde047;">💡 なぜ:</strong> ' + esc(a.why) + '</div>' +
-        '</div>' +
-        a.diffs.map(function(d) { return '<div style="font-size:0.74rem;color:#a7f3d0;background:rgba(6,78,59,0.45);padding:4px 8px;border-radius:6px;margin-bottom:4px;">🔧 ' + esc(d) + '</div>'; }).join("") +
-        '<div style="text-align:right;margin-top:6px;"><button type="button" class="btn-sub" style="color:#38bdf8;" data-restore="' + i + '">↩️ このプログラムに戻す</button></div>' +
-        '</div>';
-    }).join("") || '<div class="ex-card" style="text-align:center;font-size:0.8rem;color:var(--sub);">まだ調整履歴はありません。</div>';
-  }
-
-  function addWorkoutLog(name, w, r, sets) {
-    var logs = readStore("kt_logs_v4", [
-      { ts: "2026/11/22", ex: "チェストプレスマシン", w: 40, r: 10, s: 3 },
-      { ts: "2026/11/24", ex: "ラットプルダウン", w: 40, r: 10, s: 3 }
-    ]);
-    logs.unshift({ ts: selDate.split("-").join("/"), ex: name, w: w, r: r, s: sets });
-    writeStore("kt_logs_v4", logs);
-  }
-
-  function renderLogsAndCharts() {
-    var logs = readStore("kt_logs_v4", [
-      { ts: "2026/11/22", ex: "チェストプレスマシン", w: 40, r: 10, s: 3 },
-      { ts: "2026/11/24", ex: "ラットプルダウン", w: 40, r: 10, s: 3 }
-    ]);
-    document.getElementById("workout-logs").innerHTML = logs.slice(0, 100).map(function(l) {
-      return '<div class="log-row"><div><strong>' + esc(l.ex) + '</strong> <span style="color:#cbd5e1;font-size:0.78rem;">(' + l.w + 'kg × ' + l.r + '回 × ' + l.s + 'SET)</span><div style="font-size:0.72rem;color:var(--sub);">' + esc(l.ts) + '</div></div></div>';
-    }).join("");
-
-    if (typeof Chart === "undefined") return;
-    var mTotals = [0,0,0,0,0,0,0,0,0,0,0,0];
-    var yr = todayStr.slice(0, 4);
-    getWalks().forEach(function(w) {
-      if (w.date.indexOf(yr + "-") === 0) {
-        mTotals[parseInt(w.date.slice(5, 7), 10) - 1] += w.km;
-      }
-    });
-    if (wChart) wChart.destroy();
-    wChart = new Chart(document.getElementById("walkChart").getContext("2d"), {
-      type: "bar",
-      data: {
-        labels: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
-        datasets: [{ label: yr + "年 距離(km)", data: mTotals, backgroundColor: "#10b981" }]
-      },
-      options: { animation: false, plugins: { legend: { labels: { color: "#fff" } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } } }
-    });
-
-    var sel = document.getElementById("chart-sel");
-    var exNames = Array.from(new Set(logs.map(function(l) { return l.ex; })));
-    if (!sel.innerHTML && exNames.length) {
-      sel.innerHTML = exNames.map(function(n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
-    }
-    var target = sel.value || exNames[0];
-    var sub = logs.filter(function(l) {
-if (fText.indexOf("脚") !== -1) {
           setEx("土", "レッグプレスマシン", 4);
           reasons.push("下半身の安定感と全身の成長ホルモン分泌を高めるため、レッグプレスを4セットへ増強しました。");
         }
