@@ -47,7 +47,7 @@ header {
     position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto;
     height: calc(64px + var(--safe-b)); padding-bottom: var(--safe-b);
     background: rgba(15, 23, 42, 0.97); border-top: 1px solid var(--line);
-    display: grid; grid-template-columns: repeat(5, 1fr); z-index: 900;
+    display: grid; grid-template-columns: repeat(4, 1fr); z-index: 900;
 }
 .nav-btn { background: transparent; border: none; color: #64748b; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }
 .nav-btn .ico { font-size: 1.25rem; line-height: 1; }
@@ -145,29 +145,34 @@ details.drawer summary::-webkit-details-marker { display: none; }
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
 .stat-box { background: linear-gradient(145deg, #0f292a, #162032); border: 1px solid #0d9488; border-radius: 12px; padding: 10px 6px; text-align: center; }
 .stat-val { font-size: 1.18rem; font-weight: 900; color: #fff; }
-.walk-card { background: linear-gradient(135deg, #064e3b, #162032); border: 1px solid var(--ok); border-radius: 16px; padding: 15px; margin-bottom: 14px; }
+.walk-card { background: linear-gradient(135deg, #064e3b, #162032); border: 1px solid var(--ok); border-radius: 16px; padding: 15px; margin-bottom: 12px; }
 .walk-card input { background: #0b1120; color: #fff; border: 1px solid #059669; border-radius: 10px; min-height: 44px; padding: 8px 10px; font-size: 16px; font-weight: 800; width: 100%; }
 .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
 .btn-pre { background: rgba(11,17,32,0.8); border: 1px solid #0d9488; color: #99f6e4; min-height: 36px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; }
+
+.sep-mark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.sep-mark-card { background: var(--card); border: 1px solid #334155; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.sep-mark-card.heart-c { border-color: rgba(244, 114, 182, 0.55); background: linear-gradient(150deg, #3b0d24, #162032); }
+.sep-mark-card.fountain-c { border-color: rgba(56, 189, 248, 0.55); background: linear-gradient(150deg, #0c2d48, #162032); }
+.sep-mark-title { font-size: 0.85rem; font-weight: 900; color: #fff; }
+.sep-mark-state { font-size: 0.72rem; font-weight: 800; color: #cbd5e1; min-height: 18px; }
+.btn-sep-save { min-height: 42px; width: 100%; border: none; border-radius: 10px; font-size: 0.8rem; font-weight: 900; color: #fff; }
+.btn-sep-heart { background: #db2777; }
+.btn-sep-fountain { background: #0284c7; }
+.btn-sep-clear { min-height: 32px; width: 100%; background: rgba(11,17,32,0.7); border: 1px solid #475569; color: #cbd5e1; border-radius: 8px; font-size: 0.7rem; font-weight: 700; }
+
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.cal-cell { min-height: 48px; background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 0.75rem; font-weight: 800; }
+.cal-cell { min-height: 54px; background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 4px 2px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 800; }
 .cal-cell.walked { background: #064e3b; border-color: var(--ok); }
 .cal-cell.sel { outline: 2px solid #fbbf24; }
-.cal-km { font-size: 0.63rem; color: #34d399; background: rgba(0,0,0,0.4); padding: 1px 4px; border-radius: 4px; }
+.cal-km { font-size: 0.62rem; color: #34d399; background: rgba(0,0,0,0.4); padding: 1px 4px; border-radius: 4px; }
+.cal-marks { font-size: 0.72rem; font-weight: 900; line-height: 1.15; letter-spacing: 1px; }
+.h-sub-cnt { font-size: 0.7rem; color: #fbcfe8; font-weight: 800; margin-top: 2px; }
 
-.timer-card { background: var(--card); border-radius: 16px; padding: 18px 16px; margin-bottom: 14px; border: 1px solid var(--line); text-align: center; }
-.timer-num { font-size: 3rem; font-weight: 900; color: #38bdf8; margin: 10px 0; font-variant-numeric: tabular-nums; }
 .log-box { background: var(--card); border: 1px solid #26354d; border-radius: 16px; padding: 6px 12px; max-height: 340px; overflow-y: auto; font-size: 0.84rem; }
 .log-row { padding: 10px 0; border-bottom: 1px solid var(--elev); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .toast { position: fixed; bottom: calc(74px + var(--safe-b)); left: 50%; transform: translateX(-50%) translateY(90px); background: #059669; color: #fff; padding: 10px 18px; border-radius: 99px; font-size: 0.82rem; font-weight: 800; z-index: 2000; opacity: 0; pointer-events: none; transition: 0.22s; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
 .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-.heart-pick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-.btn-hpick { min-height: 40px; border-radius: 10px; border: 1px solid #0d9488; background: rgba(11,17,32,0.85); color: #e2e8f0; font-size: 0.78rem; font-weight: 800; }
-.btn-hpick.active { background: #db2777; border-color: #f472b6; color: #fff; }
-.btn-hpick.half.active { background: #9d174d; border-color: #f9a8d4; color: #fbcfe8; }
-.cal-hearts { font-size: 0.72rem; font-weight: 900; line-height: 1.1; color: #f472b6; }
-.h-sub-cnt { font-size: 0.68rem; color: #fbcfe8; font-weight: 800; margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -331,18 +336,18 @@ details.drawer summary::-webkit-details-marker { display: none; }
     </div>
 
     <div id="cat-walk" class="tab-pane">
-        <div class="sec-title" style="margin-top:2px;"><span>🏆 嫁と歩いたトータル距離</span></div>
+        <div class="sec-title" style="margin-top:2px;"><span>🏆 嫁と歩いたトータル距離＆マーク数</span></div>
         <div class="stat-grid">
-            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今週</div><div><span id="wk-w" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="h-wk-w" class="h-sub-cnt">❤0 / ½❤0</div></div>
-            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今月</div><div><span id="wk-m" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="h-wk-m" class="h-sub-cnt">❤0 / ½❤0</div></div>
-            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今年</div><div><span id="wk-y" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="h-wk-y" class="h-sub-cnt">❤0 / ½❤0</div></div>
+            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今週</div><div><span id="wk-w" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="h-wk-w" class="h-sub-cnt">❤0 / ⛲0</div></div>
+            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今月</div><div><span id="wk-m" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="h-wk-m" class="h-sub-cnt">❤0 / ⛲0</div></div>
+            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今年</div><div><span id="wk-y" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="h-wk-y" class="h-sub-cnt">❤0 / ⛲0</div></div>
         </div>
 
         <div class="walk-card">
-            <div style="font-weight:900;color:#a7f3d0;margin-bottom:10px;">🚶‍♂️ 嫁とのウォーキングを記録（日付＆km）</div>
+            <div style="font-weight:900;color:#a7f3d0;margin-bottom:10px;">🚶‍♂️ ウォーキング距離を単独保存（日付＆km）</div>
             <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:8px;">
                 <div><span class="ctrl-lbl" style="color:#d1fae5;">📅 日付</span><input type="date" id="walk-date"></div>
-                <div><span class="ctrl-lbl" style="color:#d1fae5;">📏 距離 (km)</span><input type="number" id="walk-km" inputmode="decimal" step="0.1" min="0.1" value="3.5"></div>
+                <div><span class="ctrl-lbl" style="color:#d1fae5;">📏 距離 (km)</span><input type="number" id="walk-km" inputmode="decimal" step="0.1" min="0.1" placeholder="例: 2.4"></div>
             </div>
             <div class="preset-grid" id="walk-presets">
                 <button type="button" class="btn-pre" data-km="2.0">2.0 km</button>
@@ -350,15 +355,22 @@ details.drawer summary::-webkit-details-marker { display: none; }
                 <button type="button" class="btn-pre" data-km="5.0">5.0 km</button>
                 <button type="button" class="btn-pre" data-km="8.0">8.0 km</button>
             </div>
-            <div style="margin-top:10px;">
-                <span class="ctrl-lbl" style="color:#fbcfe8;">💖 この日のハート（❤ / 半分❤）</span>
-                <div class="heart-pick-row" id="heart-pick-bar">
-                    <button type="button" class="btn-hpick active" data-h="">なし</button>
-                    <button type="button" class="btn-hpick" data-h="full">❤ ハート(1)</button>
-                    <button type="button" class="btn-hpick half" data-h="half">½❤ 半分❤</button>
-                </div>
+            <button type="button" id="btn-save-walk" class="btn-done-all" style="background:linear-gradient(135deg,#059669,#10b981);">✅ ウォーキング距離を保存</button>
+        </div>
+
+        <div class="sep-mark-grid">
+            <div class="sep-mark-card heart-c">
+                <div class="sep-mark-title">❤ ハート記録</div>
+                <div id="state-heart-txt" class="sep-mark-state">未登録</div>
+                <button type="button" id="btn-save-heart" class="btn-sep-save btn-sep-heart">❤ を保存</button>
+                <button type="button" id="btn-del-heart" class="btn-sep-clear">❤ を解除</button>
             </div>
-            <button type="button" id="btn-save-walk" class="btn-done-all" style="background:linear-gradient(135deg,#059669,#10b981);margin-top:10px;">✅ この日付・距離・ハートを保存する</button>
+            <div class="sep-mark-card fountain-c">
+                <div class="sep-mark-title">⛲ 噴水記録</div>
+                <div id="state-fountain-txt" class="sep-mark-state">未登録</div>
+                <button type="button" id="btn-save-fountain" class="btn-sep-save btn-sep-fountain">⛲ を保存</button>
+                <button type="button" id="btn-del-fountain" class="btn-sep-clear">⛲ を解除</button>
+            </div>
         </div>
 
         <div class="ex-card">
@@ -373,37 +385,16 @@ details.drawer summary::-webkit-details-marker { display: none; }
             <div id="cal-grid" class="cal-grid"></div>
         </div>
 
-        <div class="sec-title"><span>📜 ウォーキング履歴</span></div>
+        <div class="sec-title"><span>📜 ウォーキング距離履歴</span></div>
         <div id="walk-logs" class="log-box"></div>
     </div>
 
-    <div id="cat-stretch" class="tab-pane">
-        <div class="timer-card" style="border-color:var(--ok);">
-            <h3>🌅 朝コンディショニング（5分）</h3>
-            <div id="m-name" style="color:#6ee7b7;font-weight:800;margin-top:8px;">1. 深呼吸マインドフルネス瞑想</div>
-            <div id="m-timer" class="timer-num" style="color:#6ee7b7;">01:00</div>
-            <div style="display:flex;gap:8px;">
-                <button type="button" id="m-next" class="btn-sub" style="color:#fff;">次の種目 ▶</button>
-                <button type="button" id="m-btn" class="btn-done-all" style="margin:0;background:#059669;">スタート</button>
-            </div>
-        </div>
-        <div class="timer-card">
-            <h3>🧘 夕方：前屈・もも裏ストレッチ（5分）</h3>
-            <div id="s-name" style="color:#38bdf8;font-weight:800;margin-top:8px;">1. ジャックナイフストレッチ</div>
-            <div id="s-timer" class="timer-num">01:00</div>
-            <div style="display:flex;gap:8px;">
-                <button type="button" id="s-next" class="btn-sub" style="color:#fff;">次の種目 ▶</button>
-                <button type="button" id="s-btn" class="btn-done-all" style="margin:0;">スタート</button>
-            </div>
-        </div>
-    </div>
-
     <div id="cat-logs" class="tab-pane">
-        <div class="sec-title" style="margin-top:2px;"><span>🚶‍♂️ ウォーキング距離サマリー（週・月・年）</span></div>
+        <div class="sec-title" style="margin-top:2px;"><span>🚶‍♂️ ウォーキング距離＆❤・⛲（週・月・年）</span></div>
         <div class="stat-grid">
-            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今週</div><div><span id="d-w" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="hd-w" class="h-sub-cnt">❤0 / ½❤0</div></div>
-            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今月</div><div><span id="d-m" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="hd-m" class="h-sub-cnt">❤0 / ½❤0</div></div>
-            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今年</div><div><span id="d-y" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="hd-y" class="h-sub-cnt">❤0 / ½❤0</div></div>
+            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今週</div><div><span id="d-w" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="hd-w" class="h-sub-cnt">❤0 / ⛲0</div></div>
+            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今月</div><div><span id="d-m" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="hd-m" class="h-sub-cnt">❤0 / ⛲0</div></div>
+            <div class="stat-box"><div style="font-size:0.7rem;color:#99f6e4;">今年</div><div><span id="d-y" class="stat-val">0.0</span><small style="color:#5eead4;">km</small></div><div id="hd-y" class="h-sub-cnt">❤0 / ⛲0</div></div>
         </div>
         <div class="ex-card">
             <h4 style="color:#34d399;margin-bottom:8px;font-size:0.88rem;">📊 月別ウォーキング距離（km）</h4>
@@ -414,7 +405,7 @@ details.drawer summary::-webkit-details-marker { display: none; }
             <select id="chart-sel" style="width:100%;min-height:42px;background:#0b1120;color:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;font-size:16px;margin-bottom:8px;"></select>
             <canvas id="growthChart" height="170"></canvas>
         </div>
-        <button type="button" id="btn-csv" class="btn-done-all" style="background:#059669;margin-bottom:14px;">📥 全記録（筋トレ・散歩・AI履歴）CSV保存</button>
+        <button type="button" id="btn-csv" class="btn-done-all" style="background:#059669;margin-bottom:14px;">📥 全記録（筋トレ・散歩・❤・⛲・AI履歴）CSV保存</button>
         <div class="sec-title"><span>📜 筋トレ履歴</span></div>
         <div id="workout-logs" class="log-box"></div>
     </div>
@@ -424,7 +415,6 @@ details.drawer summary::-webkit-details-marker { display: none; }
     <button type="button" class="nav-btn active" data-cat="cat-workout"><span class="ico">🏋️</span><span class="lbl">筋トレ</span></button>
     <button type="button" class="nav-btn" data-cat="cat-ai"><span class="ico">📸</span><span class="lbl">AI診断</span></button>
     <button type="button" class="nav-btn" data-cat="cat-walk"><span class="ico">🚶‍♂️</span><span class="lbl">嫁と散歩</span></button>
-    <button type="button" class="nav-btn" data-cat="cat-stretch"><span class="ico">🧘</span><span class="lbl">柔軟</span></button>
     <button type="button" class="nav-btn" data-cat="cat-logs"><span class="ico">📊</span><span class="lbl">記録</span></button>
 </nav>
 
@@ -479,96 +469,8 @@ details.drawer summary::-webkit-details-marker { display: none; }
     "腕立て伏せ（プッシュアップ）": { g: "胸", g50: "自重0kg × 12〜20回(3SET)", w: 0, r: 15, d: "肩幅より少し広めに手をつき胸を深く下ろす" },
     "ディップス": { g: "胸", g50: "自重0kg × 8〜12回(3SET)", w: 0, r: 10, d: "上体を少し前傾させて体を上下させ胸下部と腕を刺激" },
     "ラットプルダウン": { g: "背中", g50: "35〜50kg × 8〜12回(3SET)", w: 40, r: 10, d: "胸を張り鎖骨付近へ引き下ろし逆三角形をつくる" },
-    "シーテッドローイング": { g: "背中", g50: "30〜45kg × 10〜12回(3SET)", w: 35, r: 10, d: "肩甲骨を寄せながらおへそへ引き背中の厚みをつくる" },
-    "ワンハンドローイング": { g: "背中", g50: "片手12〜20kg × 10〜12回(3SET)", w: 14, r: 10, d: "片手・片膝をつきダンベルを腰に向かって引き上げる" },
-    "懸垂（チンニング）": { g: "背中", g50: "自重0kg × 5〜10回(3SET)", w: 0, r: 8, d: "肩幅より広く握り胸をバーへ近づけるように引き上げる" },
-    "バーベルデッドリフト": { g: "背中", g50: "50〜80kg × 6〜10回(3SET)", w: 55, r: 8, d: "背筋を保ち股関節からバーベルを引き上げる" },
-    "ショルダープレスマシン": { g: "肩", g50: "20〜35kg × 8〜12回(3SET)", w: 25, r: 10, d: "真上へ押し上げ180cmに映える広い肩幅をつくる" },
-    "サイドレイズ": { g: "肩", g50: "片手5〜8kg × 12〜15回(3SET)", w: 6, r: 12, d: "ダンベルを真横に肩の高さまで上げ逆三角形を強調" },
-    "リアレイズマシン": { g: "肩", g50: "15〜25kg × 12〜15回(3SET)", w: 20, r: 12, d: "腕を後ろへ開いて肩の後部（丸み）をつくる" },
-    "ケーブル・プレスダウン": { g: "腕", g50: "15〜25kg × 10〜15回(3SET)", w: 18, r: 12, d: "肘を固定してバーを真下へ押し切り太い二の腕をつくる" },
-    "ダンベルカール": { g: "腕", g50: "片手8〜12kg × 10〜15回(3SET)", w: 9, r: 12, d: "肘を固定して巻き上げ力こぶを高める" },
-    "バーベルカール": { g: "腕", g50: "15〜25kg × 8〜12回(3SET)", w: 20, r: 10, d: "両手でバーを巻き上げ上腕二頭筋全体を強化" },
-    "アームカールマシン": { g: "腕", g50: "15〜28kg × 10〜15回(3SET)", w: 20, r: 12, d: "パッドに腕を固定し安全に力こぶを追い込む" },
-    "レッグプレスマシン": { g: "脚・腹筋", g50: "70〜110kg × 10〜12回(3SET)", w: 80, r: 10, d: "腰を密着させ足裏全体で押し出し全身の筋肥大を促進" },
-    "レッグエクステンション": { g: "脚・腹筋", g50: "25〜45kg × 12〜15回(3SET)", w: 30, r: 12, d: "膝を伸ばし切って太もも前側を強く収縮させる" },
-    "レッグカールマシン": { g: "脚・腹筋", g50: "20〜35kg × 12〜15回(3SET)", w: 25, r: 12, d: "膝を曲げて太もも裏を鍛え下半身の安定性を高める" },
-    "プランク": { g: "脚・腹筋", g50: "自重0kg × 30〜60秒(3SET)", w: 0, r: 40, d: "頭から踵まで一直線をキープし深層腹筋を強化" },
-    "サイドプランク": { g: "脚・腹筋", g50: "自重0kg × 左右30〜45秒(3SET)", w: 0, r: 30, d: "横向きで腰を浮かせて脇腹（腹斜筋）を引き締める" },
-    "デッドバグ": { g: "脚・腹筋", g50: "自重0kg × 12〜15回(3SET)", w: 0, r: 12, d: "仰向けで腰を床に押し付け対角の手足を伸ばす" },
-    "ファーマーズウォーク": { g: "脚・腹筋", g50: "片手14〜20kg × 30〜45秒(3SET)", w: 16, r: 35, d: "両手にダンベルを持ち胸を張って歩き体幹・握力を強化" }
-  };
-
-  function getBaseProgram() {
-    return {
-      version: "v1.0",
-      schedule: {
-        "日": { title: "Day 1：胸・三頭筋（日曜集中）", special: null },
-        "月": { title: "弱点補強・腕・体幹（混雑回避）", special: null },
-        "火": { title: "Day 2：背中・二頭筋", special: null },
-        "水": { title: "ボクシングレッスン（有酸素）", special: "今日はボクシングレッスン（筋トレ休み）" },
-        "木": { title: "Day 3：肩・体幹", special: null },
-        "金": { title: "完全休養（48時間超回復）", special: "今日は完全休養日（身体の回復を優先）" },
-        "土": { title: "Day 4：脚・体幹（筋肥大促進）", special: null }
-      },
-      menus: {
-        "日": [{ name: "チェストプレスマシン", sets: 3 }, { name: "インクラインダンベルプレス", sets: 3 }, { name: "ケーブルフライ", sets: 3 }, { name: "ケーブル・プレスダウン", sets: 3 }],
-        "月": [{ name: "ディップス", sets: 3 }, { name: "ダンベルカール", sets: 3 }, { name: "ファーマーズウォーク", sets: 3 }, { name: "プランク", sets: 3 }],
-        "火": [{ name: "ラットプルダウン", sets: 3 }, { name: "シーテッドローイング", sets: 3 }, { name: "ワンハンドローイング", sets: 3 }, { name: "ダンベルカール", sets: 3 }],
-        "木": [{ name: "ショルダープレスマシン", sets: 3 }, { name: "サイドレイズ", sets: 3 }, { name: "リアレイズマシン", sets: 3 }, { name: "プランク", sets: 3 }],
-        "土": [{ name: "レッグプレスマシン", sets: 3 }, { name: "レッグエクステンション", sets: 3 }, { name: "レッグカールマシン", sets: 3 }, { name: "デッドバグ", sets: 3 }]
-      }
-    };
-  }
-
-  var now = new Date();
-  var todayStr = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-  var todayDow = DAYS[now.getDay()] || "月";
-  var selDate = todayStr;
-  var selDow = todayDow;
-  var calY = now.getFullYear();
-  var calM = now.getMonth() + 1;
-  var phyIdx = -1;
-  var dayState = { exercises: [], boxing: false, rest: false };
-  var holdT = null;
-  var holdI = null;
-  var photoFull = "";
-  var photoThumb = "";
-  var selPose = "正面";
-  var selHeart = "";
-  var pendingProp = null;
-  var wChart = null;
-  var gChart = null;
-
-  function esc(s) {
-    return String(s || "").split("&").join("&amp;").split("<").join("&lt;").split(">").join("&gt;").split('"').join("&quot;");
-  }
-  function isSec(name) {
-    return name.indexOf("プランク") !== -1 || name.indexOf("ファーマーズ") !== -1;
-  }
-  function dowFromStr(ds) {
-    var p = String(ds || todayStr).split("-");
-    var d = new Date(parseInt(p[0], 10) || 2026, (parseInt(p[1], 10) || 11) - 1, parseInt(p[2], 10) || 30);
-    return DAYS[d.getDay()] || "月";
-  }
-
-  function getProg() {
-    var p = readStore("kt_prog_v4", null);
-    if (p && p.schedule && p.menus) return p;
-    return getBaseProgram();
-  }
-  function getLastMap() {
-    var m = readStore("kt_last_v4", {});
-    return (m && typeof m === "object") ? m : {};
-  }
-  function getHeartsMap() {
-    var m = readStore("kt_hearts_v4", {});
-    return (m && typeof m === "object") ? m : {};
-  }
-  function getWalks() {
-    var list = readStore("kt_walks_v4", [{ date: todayStr, km: 3.5 }]);
-    if (!Array.isArray(list)) return [];
-    return list.slice().sort(function(a, b) { return String(b.date).localeCompare(String(a.date)); });
+    "シーテッドローイング": { g: "背中", g50: "30〜
+        writeStore("kt_fountain_dates_v5", Array.from(new Set(list)).sort(function(a, b) { return b.localeCompare(a); }));
   }
 
   function saveLastFromEx(ex) {
@@ -784,58 +686,56 @@ details.drawer summary::-webkit-details-marker { display: none; }
 
   function stopHold() { clearTimeout(holdT); clearInterval(holdI); holdT = null; holdI = null; }
 
-  function setHeartPickerUI(val) {
-    selHeart = val || "";
-    document.querySelectorAll("#heart-pick-bar .btn-hpick").forEach(function(b) {
-      b.classList.toggle("active", b.getAttribute("data-h") === selHeart);
-    });
-  }
-  function heartBadgeText(hType) {
-    if (hType === "full") return "❤";
-    if (hType === "half") return "½❤";
-    return "";
-  }
-
   function updateWalkDashboard() {
     var walks = getWalks();
-    var hMap = getHeartsMap();
+    var hDates = getHeartDates();
+    var fDates = getFountainDates();
+    var hSet = {};
+    hDates.forEach(function(d) { hSet[d] = true; });
+    var fSet = {};
+    fDates.forEach(function(d) { fSet[d] = true; });
+
     var p = todayStr.split("-");
     var td = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
     var diffMon = td.getDay() === 0 ? -6 : 1 - td.getDay();
     var mon = new Date(td);
     mon.setDate(td.getDate() + diffMon);
     var monStr = mon.getFullYear() + "-" + String(mon.getMonth() + 1).padStart(2, "0") + "-" + String(mon.getDate()).padStart(2, "0");
+    var ymPrefix = p[0] + "-" + p[1] + "-";
+    var yPrefix = p[0] + "-";
 
     var wKm = 0, mKm = 0, yKm = 0;
     walks.forEach(function(w) {
       if (w.date >= monStr && w.date <= todayStr) wKm += w.km;
-      if (w.date.indexOf(p[0] + "-" + p[1]) === 0) mKm += w.km;
-      if (w.date.indexOf(p[0] + "-") === 0) yKm += w.km;
+      if (w.date.indexOf(ymPrefix) === 0) mKm += w.km;
+      if (w.date.indexOf(yPrefix) === 0) yKm += w.km;
     });
 
-    var wFull = 0, wHalf = 0, mFull = 0, mHalf = 0, yFull = 0, yHalf = 0;
-    var dateSet = {};
-    Object.keys(hMap).forEach(function(k) { dateSet[k] = true; });
-    walks.forEach(function(w) { dateSet[w.date] = true; });
+    var wH = 0, mH = 0, yH = 0;
+    hDates.forEach(function(d) {
+      if (d >= monStr && d <= todayStr) wH++;
+      if (d.indexOf(ymPrefix) === 0) mH++;
+      if (d.indexOf(yPrefix) === 0) yH++;
+    });
 
-    Object.keys(dateSet).forEach(function(ds) {
-      var ht = hMap[ds];
-      if (!ht) return;
-      var isF = ht === "full" ? 1 : 0;
-      var isH = ht === "half" ? 1 : 0;
-      if (ds >= monStr && ds <= todayStr) { wFull += isF; wHalf += isH; }
-      if (ds.indexOf(p[0] + "-" + p[1]) === 0) { mFull += isF; mHalf += isH; }
-      if (ds.indexOf(p[0] + "-") === 0) { yFull += isF; yHalf += isH; }
+    var wF = 0, mF = 0, yF = 0;
+    fDates.forEach(function(d) {
+      if (d >= monStr && d <= todayStr) wF++;
+      if (d.indexOf(ymPrefix) === 0) mF++;
+      if (d.indexOf(yPrefix) === 0) yF++;
     });
 
     ["wk-w", "d-w"].forEach(function(id) { document.getElementById(id).textContent = wKm.toFixed(1); });
     ["wk-m", "d-m"].forEach(function(id) { document.getElementById(id).textContent = mKm.toFixed(1); });
     ["wk-y", "d-y"].forEach(function(id) { document.getElementById(id).textContent = yKm.toFixed(1); });
 
-    var fmtH = function(f, h) { return "❤" + f + " / ½❤" + h; };
-    ["h-wk-w", "hd-w"].forEach(function(id) { document.getElementById(id).textContent = fmtH(wFull, wHalf); });
-    ["h-wk-m", "hd-m"].forEach(function(id) { document.getElementById(id).textContent = fmtH(mFull, mHalf); });
-    ["h-wk-y", "hd-y"].forEach(function(id) { document.getElementById(id).textContent = fmtH(yFull, yHalf); });
+    ["h-wk-w", "hd-w"].forEach(function(id) { document.getElementById(id).textContent = "❤" + wH + " / ⛲" + wF; });
+    ["h-wk-m", "hd-m"].forEach(function(id) { document.getElementById(id).textContent = "❤" + mH + " / ⛲" + mF; });
+    ["h-wk-y", "hd-y"].forEach(function(id) { document.getElementById(id).textContent = "❤" + yH + " / ⛲" + yF; });
+
+    var selW = document.getElementById("walk-date").value || todayStr;
+    document.getElementById("state-heart-txt").textContent = hSet[selW] ? (selW + " に ❤ 登録済") : (selW + " は未登録");
+    document.getElementById("state-fountain-txt").textContent = fSet[selW] ? (selW + " に ⛲ 登録済") : (selW + " は未登録");
 
     document.getElementById("cal-label").textContent = calY + "年 " + calM + "月";
     var ym = calY + "-" + String(calM).padStart(2, "0") + "-";
@@ -843,30 +743,28 @@ details.drawer summary::-webkit-details-marker { display: none; }
     walks.forEach(function(w) { if (w.date.indexOf(ym) === 0) kmMap[w.date] = (kmMap[w.date] || 0) + w.km; });
     var first = new Date(calY, calM - 1, 1).getDay();
     var lastD = new Date(calY, calM, 0).getDate();
-    var selW = document.getElementById("walk-date").value;
     var html = "";
     for (var i = 0; i < first; i++) html += '<div class="cal-cell" style="opacity:0;pointer-events:none;"></div>';
     for (var d = 1; d <= lastD; d++) {
       var ds = ym + String(d).padStart(2, "0");
       var k = kmMap[ds] || 0;
-      var ht = hMap[ds] || "";
-      var hTxt = heartBadgeText(ht);
-      var activeCls = (k > 0 || ht) ? "walked " : "";
-      html += '<div class="cal-cell ' + activeCls + (ds === selW ? "sel" : "") + '" data-cdate="' + ds + '">' +
+      var marks = (hSet[ds] ? "❤" : "") + (fSet[ds] ? "⛲" : "");
+      var hasAny = (k > 0 || Boolean(marks));
+      html += '<div class="cal-cell ' + (hasAny ? "walked " : "") + (ds === selW ? "sel" : "") + '" data-cdate="' + ds + '">' +
         '<span>' + d + '</span>' +
-        (hTxt ? '<span class="cal-hearts">' + hTxt + '</span>' : '') +
-        (k > 0 ? '<span class="cal-km">🚶' + k.toFixed(1) + 'k</span>' : (!hTxt ? '<span>-</span>' : '')) +
+        (marks ? '<span class="cal-marks">' + marks + '</span>' : '') +
+        (k > 0 ? '<span class="cal-km">🚶' + k.toFixed(1) + 'k</span>' : (!marks ? '<span>-</span>' : '')) +
         '</div>';
     }
     document.getElementById("cal-grid").innerHTML = html;
 
     document.getElementById("walk-logs").innerHTML = walks.map(function(w, i) {
-      var ht = heartBadgeText(hMap[w.date]);
+      var marks = (hSet[w.date] ? "❤" : "") + (fSet[w.date] ? "⛲" : "");
       return '<div class="log-row"><div><strong style="color:#34d399;">🚶‍♂️ ' + w.km.toFixed(1) + ' km</strong> ' +
-        (ht ? '<strong style="color:#f472b6;margin-left:4px;">' + ht + '</strong> ' : '') +
+        (marks ? '<strong style="color:#f472b6;margin-left:4px;">' + marks + '</strong> ' : '') +
         '<span style="color:#cbd5e1;">' + esc(w.date) + ' (' + dowFromStr(w.date) + ')</span></div>' +
         '<button type="button" class="btn-sub" style="color:#fca5a5;border-color:#7f1d1d;" data-wdel="' + i + '">削除</button></div>';
-    }).join("") || '<div style="padding:12px;color:var(--sub);">記録なし</div>';
+    }).join("") || '<div style="padding:12px;color:var(--sub);">距離記録なし</div>';
   }
 
   function loadPhotoFile(file) {
@@ -1131,320 +1029,4 @@ details.drawer summary::-webkit-details-marker { display: none; }
       sel.innerHTML = exNames.map(function(n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
     }
     var target = sel.value || exNames[0];
-    var sub = logs.filter(function(l) { return l.ex === target; }).reverse();
-    if (gChart) gChart.destroy();
-    gChart = new Chart(document.getElementById("growthChart").getContext("2d"), {
-      type: "line",
-      data: {
-        labels: sub.map(function(l) { return l.ts.slice(5); }),
-        datasets: [{ label: "重量(kg)", data: sub.map(function(l) { return l.w; }), borderColor: "#3b82f6" }]
-      },
-      options: { animation: false, plugins: { legend: { labels: { color: "#fff" } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } } }
-    });
-  }
-
-  function updateAddDrawer() {
-    var part = document.getElementById("part-sel").value;
-    var list = Object.keys(EX_DB).filter(function(k) { return EX_DB[k].g === part; });
-    document.getElementById("ex-sel").innerHTML = list.map(function(n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
-    syncAddDefaults();
-  }
-  function syncAddDefaults() {
-    var n = document.getElementById("ex-sel").value;
-    var db = EX_DB[n] || { w: 20, r: 10, g50: "-" };
-    var lp = getLastMap()[n];
-    document.getElementById("add-w").value = lp ? lp.weight : db.w;
-    document.getElementById("add-r").value = lp ? lp.reps : db.r;
-    document.getElementById("add-50s").textContent = "👔 50代目安: " + db.g50;
-  }
-
-  function switchTab(catId) {
-    document.querySelectorAll(".tab-pane").forEach(function(p) { p.classList.toggle("active", p.id === catId); });
-    document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-cat") === catId); });
-    window.scrollTo(0, 0);
-    if (catId === "cat-ai") renderAiTab();
-    if (catId === "cat-walk") updateWalkDashboard();
-    if (catId === "cat-logs") { updateWalkDashboard(); renderLogsAndCharts(); }
-  }
-
-  document.getElementById("bottom-nav").addEventListener("click", function(e) {
-    var b = e.target.closest(".nav-btn");
-    if (b) switchTab(b.getAttribute("data-cat"));
-  });
-  document.getElementById("btn-phy-next").addEventListener("click", showRandomPlayer);
-  document.getElementById("part-sel").addEventListener("change", updateAddDrawer);
-  document.getElementById("ex-sel").addEventListener("change", syncAddDefaults);
-  document.getElementById("btn-add-ex").addEventListener("click", function() {
-    var n = document.getElementById("ex-sel").value;
-    var ex = makeEx(n, 3, parseFloat(document.getElementById("add-w").value) || 0, parseInt(document.getElementById("add-r").value, 10) || 10);
-    saveLastFromEx(ex);
-    dayState.exercises.push(ex);
-    saveDay();
-    renderAll();
-    showToast("➕ " + n + " を追加しました");
-  });
-
-  document.getElementById("date-picker").addEventListener("change", function(e) {
-    if (!e.target.value || e.target.value > todayStr) {
-      e.target.value = selDate;
-      showToast("⚠️ 未来日は選択不可", true);
-      return;
-    }
-    selDate = e.target.value;
-    selDow = dowFromStr(selDate);
-    loadDay(selDate, selDow);
-    renderAll();
-  });
-  document.getElementById("btn-today").addEventListener("click", function() {
-    selDate = todayStr;
-    selDow = todayDow;
-    document.getElementById("date-picker").value = todayStr;
-    loadDay(selDate, selDow);
-    renderAll();
-  });
-  document.getElementById("day-tabs").addEventListener("click", function(e) {
-    var b = e.target.closest(".btn-day");
-    if (!b) return;
-    var dw = b.getAttribute("data-day");
-    var diff = DAYS.indexOf(dw) - now.getDay();
-    if (diff > 0) { showToast("⚠️ 未来の曜日は選択不可", true); return; }
-    var d = new Date(now);
-    d.setDate(now.getDate() + diff);
-    selDate = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    selDow = dw;
-    document.getElementById("date-picker").value = selDate;
-    loadDay(selDate, selDow);
-    renderAll();
-  });
-
-  document.getElementById("btn-q-box").addEventListener("click", function() { dayState.boxing = !dayState.boxing; saveDay(); renderAll(); });
-  document.getElementById("btn-q-none").addEventListener("click", function() { dayState.rest = !dayState.rest; saveDay(); renderAll(); });
-  document.getElementById("btn-q-walk").addEventListener("click", function() { document.getElementById("walk-date").value = selDate; switchTab("cat-walk"); });
-
-  document.getElementById("workout-wrap").addEventListener("pointerdown", function(e) {
-    var b = e.target.closest(".btn-step");
-    if (!b || b.disabled) return;
-    e.preventDefault();
-    var exI = parseInt(b.getAttribute("data-ex"), 10);
-    var sI = parseInt(b.getAttribute("data-set"), 10);
-    var k = b.getAttribute("data-k");
-    var dl = parseFloat(b.getAttribute("data-step"));
-    stopHold();
-    stepVal(exI, sI, k, dl);
-    holdT = setTimeout(function() {
-      holdI = setInterval(function() { stepVal(exI, sI, k, dl); }, 900);
-    }, 2000);
-  });
-  window.addEventListener("pointerup", stopHold);
-  window.addEventListener("pointercancel", stopHold);
-
-  document.getElementById("workout-wrap").addEventListener("focusin", function(e) {
-    if (e.target.classList.contains("num-in")) e.target.select();
-  });
-  document.getElementById("workout-wrap").addEventListener("change", function(e) {
-    var inp = e.target;
-    if (!inp.classList.contains("num-in")) return;
-    var ex = dayState.exercises[parseInt(inp.getAttribute("data-ex"), 10)];
-    var s = ex.setsData[parseInt(inp.getAttribute("data-set"), 10)];
-    var v = parseFloat(inp.value);
-    if (!isNaN(v)) {
-      ex.touched = true;
-      if (inp.getAttribute("data-dir") === "weight") s.weight = Math.max(0, Math.round(v * 10) / 10);
-      else s.reps = Math.max(1, Math.round(v));
-      saveLastFromEx(ex);
-      saveDay();
-    }
-    renderCards();
-  });
-
-  document.getElementById("workout-wrap").addEventListener("click", function(e) {
-    var b = e.target.closest("button[data-act]");
-    if (!b) return;
-    var act = b.getAttribute("data-act");
-    var exI = parseInt(b.getAttribute("data-ex"), 10);
-    var ex = dayState.exercises[exI];
-    if (act === "swap") {
-      var curG = (EX_DB[ex.name] || { g: "胸" }).g;
-      var cands = Object.keys(EX_DB).filter(function(k) { return EX_DB[k].g === curG && k !== ex.name; });
-      var next = cands[Math.floor(Math.random() * cands.length)] || ex.name;
-      dayState.exercises[exI] = makeEx(next, ex.setsData.length);
-      saveDay();
-      renderAll();
-      showToast("🔄 " + next + " に変更");
-    } else if (act === "lock") {
-      var s = ex.setsData[parseInt(b.getAttribute("data-set"), 10)];
-      ex.touched = true;
-      s.locked = !s.locked;
-      saveLastFromEx(ex);
-      if (ex.setsData.every(function(x) { return x.locked; }) && !ex.completed) {
-        ex.completed = true;
-        addWorkoutLog(ex.name, s.weight, s.reps, ex.setsData.length);
-        showToast("✅ 完了！次回もこの重さ・回数から開始します");
-      }
-      saveDay();
-      renderAll();
-    } else if (act === "comp") {
-      ex.touched = true;
-      ex.completed = !ex.completed;
-      ex.setsData.forEach(function(s) { s.locked = ex.completed; });
-      if (ex.completed) {
-        saveLastFromEx(ex);
-        var ls = ex.setsData[ex.setsData.length - 1];
-        addWorkoutLog(ex.name, ls.weight, ls.reps, ex.setsData.length);
-        showToast("✅ 保存完了！次回も " + ls.weight + "kg×" + ls.reps + " から開始");
-      }
-      saveDay();
-      renderAll();
-    }
-  });
-
-  document.getElementById("btn-cam").addEventListener("click", function() { document.getElementById("cam-in").click(); });
-  document.getElementById("btn-gal").addEventListener("click", function() { document.getElementById("gal-in").click(); });
-  document.getElementById("cam-in").addEventListener("change", function(e) { loadPhotoFile(e.target.files[0]); });
-  document.getElementById("gal-in").addEventListener("change", function(e) { loadPhotoFile(e.target.files[0]); });
-  document.getElementById("pose-chips").addEventListener("click", function(e) {
-    var b = e.target.closest(".chip");
-    if (!b) return;
-    selPose = b.getAttribute("data-pose");
-    document.querySelectorAll("#pose-chips .chip").forEach(function(c) { c.classList.toggle("active", c === b); });
-  });
-  document.getElementById("focus-chips").addEventListener("click", function(e) {
-    var b = e.target.closest(".chip");
-    if (b) b.classList.toggle("active");
-  });
-  document.getElementById("btn-run-ai").addEventListener("click", runAiOptimizer);
-  document.getElementById("btn-apply-prop").addEventListener("click", function() {
-    if (pendingProp) applyProposal(pendingProp);
-  });
-  document.getElementById("btn-save-key").addEventListener("click", function() {
-    writeStore("kt_api_key_v4", document.getElementById("api-key-in").value.trim());
-    showToast("🔑 APIキーを保存しました");
-  });
-  document.getElementById("btn-reset-prog").addEventListener("click", function() {
-    if (!confirm("初期プログラム(v1.0)に戻しますか？")) return;
-    writeStore("kt_prog_v4", getBaseProgram());
-    loadDay(selDate, selDow);
-    renderAiTab();
-    renderAll();
-    showToast("🔄 v1.0に戻しました");
-  });
-  document.getElementById("audit-list").addEventListener("click", function(e) {
-    var b = e.target.closest("button[data-restore]");
-    if (!b) return;
-    var au = readStore("kt_audits_v4", [])[parseInt(b.getAttribute("data-restore"), 10)];
-    if (au && confirm(au.version + " のプログラムに戻しますか？")) applyProposal(au);
-  });
-
-  document.getElementById("walk-presets").addEventListener("click", function(e) {
-    var b = e.target.closest(".btn-pre");
-    if (b) document.getElementById("walk-km").value = b.getAttribute("data-km");
-  });
-  document.getElementById("heart-pick-bar").addEventListener("click", function(e) {
-    var b = e.target.closest(".btn-hpick");
-    if (!b) return;
-    setHeartPickerUI(b.getAttribute("data-h"));
-  });
-  document.getElementById("btn-save-walk").addEventListener("click", function() {
-    var d = document.getElementById("walk-date").value;
-    var k = Math.round((parseFloat(document.getElementById("walk-km").value) || 0) * 10) / 10;
-    if (!d || d > todayStr || k <= 0) { showToast("⚠️ 日付と距離を確認してください", true); return; }
-    var list = getWalks().filter(function(w) { return w.date !== d; });
-    list.push({ date: d, km: k });
-    writeStore("kt_walks_v4", list);
-    var hMap = getHeartsMap();
-    if (selHeart) hMap[d] = selHeart;
-    else delete hMap[d];
-    writeStore("kt_hearts_v4", hMap);
-    updateWalkDashboard();
-    renderAll();
-    showToast("🚶‍♂️ " + d + " に " + k.toFixed(1) + "km を保存しました！");
-  });
-  document.getElementById("cal-prev").addEventListener("click", function() {
-    calM--;
-    if (calM < 1) { calM = 12; calY--; }
-    updateWalkDashboard();
-  });
-  document.getElementById("cal-next").addEventListener("click", function() {
-    calM++;
-    if (calM > 12) { calM = 1; calY++; }
-    updateWalkDashboard();
-  });
-  document.getElementById("cal-grid").addEventListener("click", function(e) {
-    var c = e.target.closest(".cal-cell");
-    if (!c) return;
-    var ds = c.getAttribute("data-cdate");
-    if (ds && ds <= todayStr) {
-      document.getElementById("walk-date").value = ds;
-      setHeartPickerUI(getHeartsMap()[ds] || "");
-      updateWalkDashboard();
-    }
-  });
-  document.getElementById("walk-logs").addEventListener("click", function(e) {
-    var b = e.target.closest("button[data-wdel]");
-    if (!b) return;
-    var list = getWalks();
-    list.splice(parseInt(b.getAttribute("data-wdel"), 10), 1);
-    writeStore("kt_walks_v4", list);
-    updateWalkDashboard();
-    renderAll();
-  });
-
-  var M_STEPS = ["1. 深呼吸マインドフルネス瞑想", "2. キャット＆カウ（背中）", "3. 股関節・腸腰筋伸ばし", "4. もも裏軽め伸ばし", "5. 全身伸び＆深呼吸"];
-  var S_STEPS = ["1. ジャックナイフストレッチ", "2. 骨盤立て片足伸ばし", "3. 股関節前側伸ばし", "4. お尻・臀筋ストレッチ", "5. 全身前屈リセット"];
-  var mIdx = 0, mSec = 60, mInt = null, sIdx = 0, sSec = 60, sInt = null;
-  document.getElementById("m-next").addEventListener("click", function() {
-    mIdx = (mIdx + 1) % 5; mSec = 60;
-    document.getElementById("m-name").textContent = M_STEPS[mIdx];
-    document.getElementById("m-timer").textContent = "01:00";
-  });
-  document.getElementById("m-btn").addEventListener("click", function(e) {
-    if (mInt) { clearInterval(mInt); mInt = null; e.target.textContent = "スタート"; return; }
-    e.target.textContent = "一時停止";
-    mInt = setInterval(function() {
-      mSec--;
-      if (mSec <= 0) { mIdx = (mIdx + 1) % 5; mSec = 60; document.getElementById("m-name").textContent = M_STEPS[mIdx]; }
-      document.getElementById("m-timer").textContent = "00:" + String(mSec).padStart(2, "0");
-    }, 1000);
-  });
-  document.getElementById("s-next").addEventListener("click", function() {
-    sIdx = (sIdx + 1) % 5; sSec = 60;
-    document.getElementById("s-name").textContent = S_STEPS[sIdx];
-    document.getElementById("s-timer").textContent = "01:00";
-  });
-  document.getElementById("s-btn").addEventListener("click", function(e) {
-    if (sInt) { clearInterval(sInt); sInt = null; e.target.textContent = "スタート"; return; }
-    e.target.textContent = "一時停止";
-    sInt = setInterval(function() {
-      sSec--;
-      if (sSec <= 0) { sIdx = (sIdx + 1) % 5; sSec = 60; document.getElementById("s-name").textContent = S_STEPS[sIdx]; }
-      document.getElementById("s-timer").textContent = "00:" + String(sSec).padStart(2, "0");
-    }, 1000);
-  });
-
-  document.getElementById("chart-sel").addEventListener("change", renderLogsAndCharts);
-  document.getElementById("btn-csv").addEventListener("click", function() {
-    var NL = String.fromCharCode(10);
-    var rows = [String.fromCharCode(0xFEFF) + "区分,日付,内容,重量・体重(kg),回数・距離(km),詳細"];
-    getWalks().forEach(function(w) { rows.push("散歩," + w.date + ",嫁とウォーキング,0," + w.km + ",km"); });
-    readStore("kt_logs_v4", []).forEach(function(l) { rows.push("筋トレ," + l.ts + "," + l.ex + "," + l.w + "," + l.r + "," + l.s + "SET"); });
-    readStore("kt_audits_v4", []).forEach(function(a) { rows.push("AI調整(" + a.version + ")," + a.timestamp + ",プログラム最適化," + a.bw + ",0," + a.why.split(",").join(" ")); });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([rows.join(NL)], { type: "text/csv;charset=utf-8;" }));
-    a.download = "training_all_" + todayStr + ".csv";
-    a.click();
-  });
-
-  document.getElementById("date-picker").value = todayStr;
-  document.getElementById("date-picker").max = todayStr;
-  document.getElementById("walk-date").value = todayStr;
-  document.getElementById("walk-date").max = todayStr;
-  document.getElementById("api-key-in").value = readStore("kt_api_key_v4", "");
-  updateAddDrawer();
-  loadDay(selDate, selDow);
-  showRandomPlayer();
-  updateWalkDashboard();
-  renderAll();
-})();
-</script>
-</body>
-</html>
+    var sub = logs.filter(function(l) {
