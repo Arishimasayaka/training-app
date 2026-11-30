@@ -1030,3 +1030,440 @@ details.drawer summary::-webkit-details-marker { display: none; }
     }
     var target = sel.value || exNames[0];
     var sub = logs.filter(function(l) {
+if (fText.indexOf("脚") !== -1) {
+          setEx("土", "レッグプレスマシン", 4);
+          reasons.push("下半身の安定感と全身の成長ホルモン分泌を高めるため、レッグプレスを4セットへ増強しました。");
+        }
+        if (!diffs.length) {
+          setEx("日", "チェストプレスマシン", 4);
+          setEx("火", "ラットプルダウン", 4);
+          reasons.push("全身の筋肥大を一段階引き上げるため、胸・背中の主力種目を4セットに強化しました。");
+        }
+      }
+      why = reasons.join(" ");
+    }
+
+    addStep("✅ 3. 最適化完了！合計 " + diffs.length + " 箇所の調整案を生成しました。");
+    var ts = now.getFullYear() + "/" + String(now.getMonth() + 1).padStart(2, "0") + "/" + String(now.getDate()).padStart(2, "0") + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+    newProg.version = nextVer;
+
+    pendingProp = {
+      version: nextVer,
+      timestamp: ts,
+      bw: bw,
+      pose: photoThumb ? selPose : "データ診断",
+      thumb: photoThumb,
+      engine: engine,
+      why: why,
+      diffs: diffs,
+      snapshot: newProg
+    };
+    document.getElementById("prop-ver").textContent = nextVer + " (" + engine + ")";
+    document.getElementById("prop-why").textContent = "💡 なぜ調整するか: " + why;
+    document.getElementById("prop-diffs").innerHTML = diffs.map(function(d) { return '<li class="diff-item">🔧 ' + esc(d) + '</li>'; }).join("");
+    document.getElementById("prop-card").classList.add("show");
+    btn.disabled = false;
+    btn.textContent = "🚀 送信してAI思考＆プログラム最適化";
+  }
+
+  function applyProposal(prop) {
+    writeStore("kt_prog_v4", prop.snapshot);
+    var completed = dayState.exercises.filter(function(e) { return e.completed; });
+    var compNames = completed.map(function(e) { return e.name; });
+    var newItems = (prop.snapshot.menus[selDow] || [])
+      .filter(function(x) { return compNames.indexOf(x.name) === -1; })
+      .map(function(x) { return makeEx(x.name, x.sets); });
+    dayState.exercises = completed.concat(newItems);
+    saveDay();
+
+    var audits = readStore("kt_audits_v4", []);
+    audits.unshift(prop);
+    writeStore("kt_audits_v4", audits.slice(0, 25));
+
+    document.getElementById("prop-card").classList.remove("show");
+    renderAiTab();
+    renderAll();
+    showToast("⚡ " + prop.version + " を即時反映しました！");
+  }
+
+  function renderAiTab() {
+    var prog = getProg();
+    document.getElementById("prog-overview").innerHTML = DAYS.map(function(d) {
+      var items = prog.menus[d] || [];
+      return '<div style="border-bottom:1px solid #1e293b;padding:4px 0;"><strong style="color:#60a5fa;">[' + d + '曜] ' + esc(prog.schedule[d].title) + '</strong><br>' +
+        (items.length ? items.map(function(x) { return esc(x.name) + "(" + x.sets + "SET)"; }).join(" / ") : "休養・有酸素") + '</div>';
+    }).join("");
+
+    var audits = readStore("kt_audits_v4", []);
+    document.getElementById("audit-list").innerHTML = audits.map(function(a, i) {
+      return '<div class="audit-card">' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="ver-pill">' + esc(a.version) + ' (' + a.bw + 'kg)</span><span style="font-size:0.74rem;color:var(--sub);">🕒 ' + esc(a.timestamp) + '</span></div>' +
+        '<div style="display:flex;gap:10px;margin-bottom:8px;">' +
+          (a.thumb ? '<img src="' + a.thumb + '" class="audit-thumb" alt="photo">' : '') +
+          '<div style="font-size:0.77rem;background:#0b1120;padding:8px;border-radius:8px;flex:1;line-height:1.4;"><strong style="color:#fde047;">💡 なぜ:</strong> ' + esc(a.why) + '</div>' +
+        '</div>' +
+        a.diffs.map(function(d) { return '<div style="font-size:0.74rem;color:#a7f3d0;background:rgba(6,78,59,0.45);padding:4px 8px;border-radius:6px;margin-bottom:4px;">🔧 ' + esc(d) + '</div>'; }).join("") +
+        '<div style="text-align:right;margin-top:6px;"><button type="button" class="btn-sub" style="color:#38bdf8;" data-restore="' + i + '">↩️ このプログラムに戻す</button></div>' +
+        '</div>';
+    }).join("") || '<div class="ex-card" style="text-align:center;font-size:0.8rem;color:var(--sub);">まだ調整履歴はありません。</div>';
+  }
+
+  function addWorkoutLog(name, w, r, sets) {
+    var logs = readStore("kt_logs_v4", [
+      { ts: "2026/11/22", ex: "チェストプレスマシン", w: 40, r: 10, s: 3 },
+      { ts: "2026/11/24", ex: "ラットプルダウン", w: 40, r: 10, s: 3 }
+    ]);
+    logs.unshift({ ts: selDate.split("-").join("/"), ex: name, w: w, r: r, s: sets });
+    writeStore("kt_logs_v4", logs);
+  }
+
+  function renderLogsAndCharts() {
+    var logs = readStore("kt_logs_v4", [
+      { ts: "2026/11/22", ex: "チェストプレスマシン", w: 40, r: 10, s: 3 },
+      { ts: "2026/11/24", ex: "ラットプルダウン", w: 40, r: 10, s: 3 }
+    ]);
+    document.getElementById("workout-logs").innerHTML = logs.slice(0, 100).map(function(l) {
+      return '<div class="log-row"><div><strong>' + esc(l.ex) + '</strong> <span style="color:#cbd5e1;font-size:0.78rem;">(' + l.w + 'kg × ' + l.r + '回 × ' + l.s + 'SET)</span><div style="font-size:0.72rem;color:var(--sub);">' + esc(l.ts) + '</div></div></div>';
+    }).join("");
+
+    if (typeof Chart === "undefined") return;
+    var mTotals = [0,0,0,0,0,0,0,0,0,0,0,0];
+    var yr = todayStr.slice(0, 4);
+    getWalks().forEach(function(w) {
+      if (w.date.indexOf(yr + "-") === 0) {
+        mTotals[parseInt(w.date.slice(5, 7), 10) - 1] += w.km;
+      }
+    });
+    if (wChart) wChart.destroy();
+    wChart = new Chart(document.getElementById("walkChart").getContext("2d"), {
+      type: "bar",
+      data: {
+        labels: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+        datasets: [{ label: yr + "年 距離(km)", data: mTotals, backgroundColor: "#10b981" }]
+      },
+      options: { animation: false, plugins: { legend: { labels: { color: "#fff" } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } } }
+    });
+
+    var sel = document.getElementById("chart-sel");
+    var exNames = Array.from(new Set(logs.map(function(l) { return l.ex; })));
+    if (!sel.innerHTML && exNames.length) {
+      sel.innerHTML = exNames.map(function(n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
+    }
+    var target = sel.value || exNames[0];
+    var sub = logs.filter(function(l) { return l.ex === target; }).reverse();
+    if (gChart) gChart.destroy();
+    gChart = new Chart(document.getElementById("growthChart").getContext("2d"), {
+      type: "line",
+      data: {
+        labels: sub.map(function(l) { return l.ts.slice(5); }),
+        datasets: [{ label: "重量(kg)", data: sub.map(function(l) { return l.w; }), borderColor: "#3b82f6" }]
+      },
+      options: { animation: false, plugins: { legend: { labels: { color: "#fff" } } }, scales: { x: { ticks: { color: "#94a3b8" } }, y: { ticks: { color: "#94a3b8" } } } }
+    });
+  }
+
+  function updateAddDrawer() {
+    var part = document.getElementById("part-sel").value;
+    var list = Object.keys(EX_DB).filter(function(k) { return EX_DB[k].g === part; });
+    document.getElementById("ex-sel").innerHTML = list.map(function(n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join("");
+    syncAddDefaults();
+  }
+  function syncAddDefaults() {
+    var n = document.getElementById("ex-sel").value;
+    var db = EX_DB[n] || { w: 20, r: 10, g50: "-" };
+    var lp = getLastMap()[n];
+    document.getElementById("add-w").value = lp ? lp.weight : db.w;
+    document.getElementById("add-r").value = lp ? lp.reps : db.r;
+    document.getElementById("add-50s").textContent = "👔 50代目安: " + db.g50;
+  }
+
+  function switchTab(catId) {
+    document.querySelectorAll(".tab-pane").forEach(function(p) { p.classList.toggle("active", p.id === catId); });
+    document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.toggle("active", b.getAttribute("data-cat") === catId); });
+    window.scrollTo(0, 0);
+    if (catId === "cat-ai") renderAiTab();
+    if (catId === "cat-walk") updateWalkDashboard();
+    if (catId === "cat-logs") { updateWalkDashboard(); renderLogsAndCharts(); }
+  }
+
+  document.getElementById("bottom-nav").addEventListener("click", function(e) {
+    var b = e.target.closest(".nav-btn");
+    if (b) switchTab(b.getAttribute("data-cat"));
+  });
+  document.getElementById("btn-phy-next").addEventListener("click", showRandomPlayer);
+  document.getElementById("part-sel").addEventListener("change", updateAddDrawer);
+  document.getElementById("ex-sel").addEventListener("change", syncAddDefaults);
+  document.getElementById("btn-add-ex").addEventListener("click", function() {
+    var n = document.getElementById("ex-sel").value;
+    var ex = makeEx(n, 3, parseFloat(document.getElementById("add-w").value) || 0, parseInt(document.getElementById("add-r").value, 10) || 10);
+    saveLastFromEx(ex);
+    dayState.exercises.push(ex);
+    saveDay();
+    renderAll();
+    showToast("➕ " + n + " を追加しました");
+  });
+
+  document.getElementById("date-picker").addEventListener("change", function(e) {
+    if (!e.target.value || e.target.value > todayStr) {
+      e.target.value = selDate;
+      showToast("⚠️ 未来日は選択不可", true);
+      return;
+    }
+    selDate = e.target.value;
+    selDow = dowFromStr(selDate);
+    loadDay(selDate, selDow);
+    renderAll();
+  });
+  document.getElementById("btn-today").addEventListener("click", function() {
+    selDate = todayStr;
+    selDow = todayDow;
+    document.getElementById("date-picker").value = todayStr;
+    loadDay(selDate, selDow);
+    renderAll();
+  });
+  document.getElementById("day-tabs").addEventListener("click", function(e) {
+    var b = e.target.closest(".btn-day");
+    if (!b) return;
+    var dw = b.getAttribute("data-day");
+    var diff = DAYS.indexOf(dw) - now.getDay();
+    if (diff > 0) { showToast("⚠️ 未来の曜日は選択不可", true); return; }
+    var d = new Date(now);
+    d.setDate(now.getDate() + diff);
+    selDate = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    selDow = dw;
+    document.getElementById("date-picker").value = selDate;
+    loadDay(selDate, selDow);
+    renderAll();
+  });
+
+  document.getElementById("btn-q-box").addEventListener("click", function() { dayState.boxing = !dayState.boxing; saveDay(); renderAll(); });
+  document.getElementById("btn-q-none").addEventListener("click", function() { dayState.rest = !dayState.rest; saveDay(); renderAll(); });
+  document.getElementById("btn-q-walk").addEventListener("click", function() {
+    document.getElementById("walk-date").value = selDate;
+    switchTab("cat-walk");
+  });
+
+  document.getElementById("workout-wrap").addEventListener("pointerdown", function(e) {
+    var b = e.target.closest(".btn-step");
+    if (!b || b.disabled) return;
+    e.preventDefault();
+    var exI = parseInt(b.getAttribute("data-ex"), 10);
+    var sI = parseInt(b.getAttribute("data-set"), 10);
+    var k = b.getAttribute("data-k");
+    var dl = parseFloat(b.getAttribute("data-step"));
+    stopHold();
+    stepVal(exI, sI, k, dl);
+    holdT = setTimeout(function() {
+      holdI = setInterval(function() { stepVal(exI, sI, k, dl); }, 900);
+    }, 2000);
+  });
+  window.addEventListener("pointerup", stopHold);
+  window.addEventListener("pointercancel", stopHold);
+
+  document.getElementById("workout-wrap").addEventListener("focusin", function(e) {
+    if (e.target.classList.contains("num-in")) e.target.select();
+  });
+  document.getElementById("workout-wrap").addEventListener("change", function(e) {
+    var inp = e.target;
+    if (!inp.classList.contains("num-in")) return;
+    var ex = dayState.exercises[parseInt(inp.getAttribute("data-ex"), 10)];
+    var s = ex.setsData[parseInt(inp.getAttribute("data-set"), 10)];
+    var v = parseFloat(inp.value);
+    if (!isNaN(v)) {
+      ex.touched = true;
+      if (inp.getAttribute("data-dir") === "weight") s.weight = Math.max(0, Math.round(v * 10) / 10);
+      else s.reps = Math.max(1, Math.round(v));
+      saveLastFromEx(ex);
+      saveDay();
+    }
+    renderCards();
+  });
+
+  document.getElementById("workout-wrap").addEventListener("click", function(e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var act = b.getAttribute("data-act");
+    var exI = parseInt(b.getAttribute("data-ex"), 10);
+    var ex = dayState.exercises[exI];
+    if (act === "swap") {
+      var curG = (EX_DB[ex.name] || { g: "胸" }).g;
+      var cands = Object.keys(EX_DB).filter(function(k) { return EX_DB[k].g === curG && k !== ex.name; });
+      var next = cands[Math.floor(Math.random() * cands.length)] || ex.name;
+      dayState.exercises[exI] = makeEx(next, ex.setsData.length);
+      saveDay();
+      renderAll();
+      showToast("🔄 " + next + " に変更");
+    } else if (act === "lock") {
+      var s = ex.setsData[parseInt(b.getAttribute("data-set"), 10)];
+      ex.touched = true;
+      s.locked = !s.locked;
+      saveLastFromEx(ex);
+      if (ex.setsData.every(function(x) { return x.locked; }) && !ex.completed) {
+        ex.completed = true;
+        addWorkoutLog(ex.name, s.weight, s.reps, ex.setsData.length);
+        showToast("✅ 完了！次回もこの重さ・回数から開始します");
+      }
+      saveDay();
+      renderAll();
+    } else if (act === "comp") {
+      ex.touched = true;
+      ex.completed = !ex.completed;
+      ex.setsData.forEach(function(s) { s.locked = ex.completed; });
+      if (ex.completed) {
+        saveLastFromEx(ex);
+        var ls = ex.setsData[ex.setsData.length - 1];
+        addWorkoutLog(ex.name, ls.weight, ls.reps, ex.setsData.length);
+        showToast("✅ 保存完了！次回も " + ls.weight + "kg×" + ls.reps + " から開始");
+      }
+      saveDay();
+      renderAll();
+    }
+  });
+
+  document.getElementById("btn-cam").addEventListener("click", function() { document.getElementById("cam-in").click(); });
+  document.getElementById("btn-gal").addEventListener("click", function() { document.getElementById("gal-in").click(); });
+  document.getElementById("cam-in").addEventListener("change", function(e) { loadPhotoFile(e.target.files[0]); });
+  document.getElementById("gal-in").addEventListener("change", function(e) { loadPhotoFile(e.target.files[0]); });
+  document.getElementById("pose-chips").addEventListener("click", function(e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    selPose = b.getAttribute("data-pose");
+    document.querySelectorAll("#pose-chips .chip").forEach(function(c) { c.classList.toggle("active", c === b); });
+  });
+  document.getElementById("focus-chips").addEventListener("click", function(e) {
+    var b = e.target.closest(".chip");
+    if (b) b.classList.toggle("active");
+  });
+  document.getElementById("btn-run-ai").addEventListener("click", runAiOptimizer);
+  document.getElementById("btn-apply-prop").addEventListener("click", function() {
+    if (pendingProp) applyProposal(pendingProp);
+  });
+  document.getElementById("btn-save-key").addEventListener("click", function() {
+    writeStore("kt_api_key_v4", document.getElementById("api-key-in").value.trim());
+    showToast("🔑 APIキーを保存しました");
+  });
+  document.getElementById("btn-reset-prog").addEventListener("click", function() {
+    if (!confirm("初期プログラム(v1.0)に戻しますか？")) return;
+    writeStore("kt_prog_v4", getBaseProgram());
+    loadDay(selDate, selDow);
+    renderAiTab();
+    renderAll();
+    showToast("🔄 v1.0に戻しました");
+  });
+  document.getElementById("audit-list").addEventListener("click", function(e) {
+    var b = e.target.closest("button[data-restore]");
+    if (!b) return;
+    var au = readStore("kt_audits_v4", [])[parseInt(b.getAttribute("data-restore"), 10)];
+    if (au && confirm(au.version + " のプログラムに戻しますか？")) applyProposal(au);
+  });
+
+  document.getElementById("walk-presets").addEventListener("click", function(e) {
+    var b = e.target.closest(".btn-pre");
+    if (b) document.getElementById("walk-km").value = b.getAttribute("data-km");
+  });
+  document.getElementById("btn-save-walk").addEventListener("click", function() {
+    var d = document.getElementById("walk-date").value;
+    var k = Math.round((parseFloat(document.getElementById("walk-km").value) || 0) * 10) / 10;
+    if (!d || d > todayStr || k <= 0) { showToast("⚠️ 日付と距離を確認してください", true); return; }
+    var list = getWalks().filter(function(w) { return w.date !== d; });
+    list.push({ date: d, km: k });
+    saveWalks(list);
+    updateWalkDashboard();
+    renderAll();
+    showToast("🚶‍♂️ " + d + " の距離 " + k.toFixed(1) + "km を単独保存しました");
+  });
+
+  document.getElementById("btn-save-heart").addEventListener("click", function() {
+    var d = document.getElementById("walk-date").value || todayStr;
+    if (d > todayStr) { showToast("⚠️ 未来日は選択不可", true); return; }
+    var list = getHeartDates();
+    list.push(d);
+    saveHeartDates(list);
+    updateWalkDashboard();
+    showToast("❤ " + d + " にハートを単独保存しました");
+  });
+  document.getElementById("btn-del-heart").addEventListener("click", function() {
+    var d = document.getElementById("walk-date").value || todayStr;
+    var list = getHeartDates().filter(function(x) { return x !== d; });
+    saveHeartDates(list);
+    updateWalkDashboard();
+    showToast("❤ " + d + " のハートを解除しました");
+  });
+
+  document.getElementById("btn-save-fountain").addEventListener("click", function() {
+    var d = document.getElementById("walk-date").value || todayStr;
+    if (d > todayStr) { showToast("⚠️ 未来日は選択不可", true); return; }
+    var list = getFountainDates();
+    list.push(d);
+    saveFountainDates(list);
+    updateWalkDashboard();
+    showToast("⛲ " + d + " に噴水を単独保存しました");
+  });
+  document.getElementById("btn-del-fountain").addEventListener("click", function() {
+    var d = document.getElementById("walk-date").value || todayStr;
+    var list = getFountainDates().filter(function(x) { return x !== d; });
+    saveFountainDates(list);
+    updateWalkDashboard();
+    showToast("⛲ " + d + " の噴水を解除しました");
+  });
+
+  document.getElementById("cal-prev").addEventListener("click", function() {
+    calM--;
+    if (calM < 1) { calM = 12; calY--; }
+    updateWalkDashboard();
+  });
+  document.getElementById("cal-next").addEventListener("click", function() {
+    calM++;
+    if (calM > 12) { calM = 1; calY++; }
+    updateWalkDashboard();
+  });
+  document.getElementById("cal-grid").addEventListener("click", function(e) {
+    var c = e.target.closest(".cal-cell");
+    if (!c) return;
+    var ds = c.getAttribute("data-cdate");
+    if (ds && ds <= todayStr) {
+      document.getElementById("walk-date").value = ds;
+      var wMatch = getWalks().filter(function(w) { return w.date === ds; })[0];
+      document.getElementById("walk-km").value = wMatch ? wMatch.km.toFixed(1) : "";
+      updateWalkDashboard();
+    }
+  });
+  document.getElementById("walk-logs").addEventListener("click", function(e) {
+    var b = e.target.closest("button[data-wdel]");
+    if (!b) return;
+    var list = getWalks();
+    list.splice(parseInt(b.getAttribute("data-wdel"), 10), 1);
+    saveWalks(list);
+    updateWalkDashboard();
+    renderAll();
+  });
+
+  document.getElementById("chart-sel").addEventListener("change", renderLogsAndCharts);
+  document.getElementById("btn-csv").addEventListener("click", function() {
+    var NL = String.fromCharCode(10);
+    var rows = [String.fromCharCode(0xFEFF) + "区分,日付,内容,重量・体重(kg),回数・距離(km),詳細"];
+    getWalks().forEach(function(w) { rows.push("散歩距離," + w.date + ",ウォーキング,0," + w.km + ",km"); });
+    getHeartDates().forEach(function(d) { rows.push("ハート," + d + ",❤,0,1,❤"); });
+    getFountainDates().forEach(function(d) { rows.push("噴水," + d + ",⛲,0,1,⛲"); });
+    readStore("kt_logs_v4", []).forEach(function(l) { rows.push("筋トレ," + l.ts + "," + l.ex + "," + l.w + "," + l.r + "," + l.s + "SET"); });
+    readStore("kt_audits_v4", []).forEach(function(a) { rows.push("AI調整(" + a.version + ")," + a.timestamp + ",プログラム最適化," + a.bw + ",0," + a.why.split(",").join(" ")); });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([rows.join(NL)], { type: "text/csv;charset=utf-8;" }));
+    a.download = "training_all_" + todayStr + ".csv";
+    a.click();
+  });
+
+  document.getElementById("date-picker").value = todayStr;
+  document.getElementById("date-picker").max = todayStr;
+  document.getElementById("walk-date").value = todayStr;
+  document.getElementById("walk-date").max = todayStr;
+  document.getElementById("api-key-in").value = readStore("kt_api_key_v4", "");
+  updateAddDrawer();
+  loadDay(selDate, selDow);
+  showRandomPlayer();
+  updateWalkDashboard();
+  renderAll();
+})();
+</script>
+</body>
+</html>
